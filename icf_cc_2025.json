@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "title": "2025 ICF Core Competencies Bilingual Data",
+    "source": "ICF official PDF (Released September 2025, rev. 09.08.25) + 2019-2025 Comparison Chart",
+    "dataVersion": "1.0",
+    "generated": "2026-07-11",
+    "language": ["en", "ja"],
+    "notes": "ja translations are unofficial study translations. status: new = added in 2025, revised = wording changed in 2025, unchanged = identical to 2019. tier: 1 = highest study priority, 3 = coverage."
+  },
+  "domains": [
+    { "id": "A", "en": "Foundation", "ja": "基盤" },
+    { "id": "B", "en": "Co-Creating the Relationship", "ja": "関係性の共同構築" },
+    { "id": "C", "en": "Communicating Effectively", "ja": "効果的なコミュニケーション" },
+    { "id": "D", "en": "Cultivating Learning and Growth", "ja": "学びと成長の育成" }
+  ],
+  "competencies": [
+    {
+      "id": 1,
+      "domain": "A",
+      "name": { "en": "Demonstrates Ethical Practice", "ja": "倫理的実践を体現する" },
+      "definition": {
+        "en": "Understands and consistently applies coaching ethics and standards of coaching",
+        "ja": "コーチングの倫理と基準を理解し、一貫して適用する"
+      },
+      "definitionChanged": false,
+      "examNote": "ICFコアバリューは Professionalism / Collaboration / Humanity / Equity。1.06/1.07(境界とリファー)はシナリオ問題の定番テーマ。",
+      "sub": [
+        { "id": "1.01", "status": "unchanged", "tier": 2, "en": "Demonstrates personal integrity and honesty in interactions with clients, sponsors and relevant stakeholders", "ja": "クライアント、スポンサー、関係するステークホルダーとのやり取りにおいて、誠実さと正直さを示す" },
+        { "id": "1.02", "status": "unchanged", "tier": 2, "en": "Is sensitive to clients' identity, environment, experiences, values and beliefs", "ja": "クライアントのアイデンティティ、環境、経験、価値観、信念に配慮する" },
+        { "id": "1.03", "status": "unchanged", "tier": 2, "en": "Uses language appropriate and respectful to clients, sponsors and relevant stakeholders", "ja": "クライアント、スポンサー、関係するステークホルダーに対し、適切で敬意ある言葉を使う" },
+        { "id": "1.04", "status": "revised", "tier": 2, "change": "Core Values → ICF Core Values(ICFコアバリューであることを明示)", "en": "Abides by the ICF Code of Ethics and upholds the ICF Core Values", "ja": "ICF倫理規定を遵守し、ICFコアバリューを堅持する" },
+        { "id": "1.05", "status": "unchanged", "tier": 2, "en": "Maintains confidentiality with client information per stakeholder agreements and pertinent laws", "ja": "ステークホルダーとの合意および関連法令に従い、クライアント情報の守秘を維持する" },
+        { "id": "1.06", "status": "unchanged", "tier": 2, "en": "Maintains the distinctions between coaching, consulting, psychotherapy and other support professions", "ja": "コーチング、コンサルティング、心理療法、その他の支援専門職との区別を維持する" },
+        { "id": "1.07", "status": "unchanged", "tier": 2, "en": "Refers clients to other support professionals, as appropriate", "ja": "必要に応じて、クライアントを他の支援専門家に紹介する" }
+      ]
+    },
+    {
+      "id": 2,
+      "domain": "A",
+      "name": { "en": "Embodies a Coaching Mindset", "ja": "コーチングマインドセットを体現する" },
+      "definition": {
+        "en": "Engages in ongoing personal and professional learning and development as a coach. Works with coaching supervisors or mentor coaches as needed. Develops and maintains a mindset that is open, curious, flexible and client-centered.",
+        "ja": "コーチとして、継続的に個人的・専門的な学習と成長に取り組む。必要に応じてコーチングスーパーバイザーやメンターコーチと協働する。開かれた、好奇心にあふれ、柔軟で、クライアント中心のマインドセットを開発し維持する。"
+      },
+      "definitionChanged": true,
+      "definitionChange": "唯一の定義改訂。前半2文(継続学習/スーパービジョン・メンターコーチングとの協働)が追加された。",
+      "examNote": "2025年改訂で最も変化が大きいコンピテンシー(定義改訂+新規2+改訂4)。コーチ自身のあり方(学習継続、バイアス自覚、感情マネジメント、ウェルビーイング)が問われる。AIツール利用シナリオは2.02と倫理規定2.5の複合出題が予想される。",
+      "sub": [
+        { "id": "2.01", "status": "unchanged", "tier": 3, "en": "Acknowledges that clients are responsible for their own choices", "ja": "クライアントは自らの選択に責任を持つ存在であることを認める" },
+        { "id": "2.02", "status": "revised", "tier": 1, "change": "「最新のコーチングのベストプラクティスとテクノロジーの活用への認識」を追加", "en": "Engages in ongoing learning and development as a coach, including remaining aware of current coaching best practices and use of technology", "ja": "コーチとして継続的な学習と成長に取り組む。これには、最新のコーチングのベストプラクティスとテクノロジーの活用への認識を保つことを含む" },
+        { "id": "2.03", "status": "unchanged", "tier": 3, "en": "Develops an ongoing reflective practice to enhance one's coaching", "ja": "自身のコーチングを高めるため、継続的な内省的実践(リフレクティブ・プラクティス)を発展させる" },
+        { "id": "2.04", "status": "revised", "tier": 1, "change": "文脈・文化に「バイアス」を追加", "en": "Remains aware of and open to the influence of biases, context and culture on self and others", "ja": "バイアス、文脈、文化が自己と他者に与える影響に気づき、開かれた姿勢を保つ" },
+        { "id": "2.05", "status": "unchanged", "tier": 3, "en": "Uses awareness of self and one's intuition to benefit clients", "ja": "自己への気づきと直感を、クライアントの利益のために活用する" },
+        { "id": "2.06", "status": "revised", "tier": 2, "change": "regulate(制御する)→ manage(マネジメントする)", "en": "Develops and maintains the ability to manage one's emotions", "ja": "自身の感情をマネジメントする能力を開発し、維持する" },
+        { "id": "2.07", "status": "revised", "tier": 1, "change": "「セッションに向けた精神的・感情的準備」→「準備段階・セッション中・セッション後を通じた感情・身体・精神のウェルビーイングの維持」に全面改訂", "en": "Maintains emotional, physical, and mental well-being in preparation for, throughout, and following each session.", "ja": "各セッションの準備段階、セッション中、セッション後を通じて、感情面・身体面・精神面のウェルビーイングを維持する" },
+        { "id": "2.08", "status": "unchanged", "tier": 3, "en": "Seeks help from outside sources when necessary", "ja": "必要なときには、外部の情報源に助けを求める" },
+        { "id": "2.09", "status": "new", "tier": 1, "en": "Nurtures openness and curiosity in oneself, the client, and the coaching process.", "ja": "自分自身、クライアント、そしてコーチングのプロセスにおける開放性と好奇心を育む" },
+        { "id": "2.10", "status": "new", "tier": 1, "en": "Remains aware of the influence of one's thoughts and behaviors on the client and others", "ja": "自身の思考や行動がクライアントや他者に与える影響への認識を保つ" }
+      ]
+    },
+    {
+      "id": 3,
+      "domain": "B",
+      "name": { "en": "Establishes and Maintains Agreements", "ja": "合意を確立し維持する" },
+      "definition": {
+        "en": "Partners with the client and relevant stakeholders to create clear agreements about the coaching relationship, process, plans and goals. Establishes agreements for the overall coaching engagement as well as those for each coaching session.",
+        "ja": "クライアントおよび関係するステークホルダーと共に、コーチングの関係性、プロセス、計画、目標について明確な合意を作る。コーチングエンゲージメント全体の合意と、各セッションの合意の両方を確立する。"
+      },
+      "definitionChanged": false,
+      "examNote": "3.12(合意の再訪)は新試験最頻出候補。「クライアントの目標が途中で変わった」シナリオでは、元の合意への固執=WORST、変化を認めて合意を再設計=BESTの構図が定番。",
+      "sub": [
+        { "id": "3.01", "status": "revised", "tier": 1, "change": "「コーチングとは何かを説明」→「自身のコーチング哲学を説明し、明確に定義」", "en": "Describes one's coaching philosophy and clearly defines what coaching is and is not for potential clients and stakeholders", "ja": "自身のコーチング哲学を説明し、潜在的なクライアントやステークホルダーに対して、コーチングとは何か・何でないかを明確に定義する" },
+        { "id": "3.02", "status": "revised", "tier": 2, "change": "責任の合意に「コーチング目標に向けて取り組むコミットメント」を追加", "en": "Reaches agreement about what is and is not appropriate in the relationship, what is and is not being offered, and the responsibilities of the client and relevant stakeholders, including commitment to working toward coaching goals", "ja": "関係において適切なこと・そうでないこと、提供されるもの・されないもの、クライアントと関係するステークホルダーの責任(コーチング目標に向けて取り組むコミットメントを含む)について合意する" },
+        { "id": "3.03", "status": "unchanged", "tier": 2, "en": "Reaches agreement about the guidelines and specific parameters of the coaching relationship such as logistics, fees, scheduling, duration, termination, confidentiality and inclusion of others", "ja": "ロジスティクス、料金、スケジュール、期間、終了、守秘義務、第三者の関与など、コーチング関係のガイドラインと具体的な条件について合意する" },
+        { "id": "3.04", "status": "unchanged", "tier": 2, "en": "Partners with the client and relevant stakeholders to establish an overall coaching plan and goals", "ja": "クライアントおよび関係するステークホルダーと共に、コーチング全体の計画と目標を確立する" },
+        { "id": "3.05", "status": "unchanged", "tier": 2, "en": "Partners with the client to determine client-coach compatibility", "ja": "クライアントとコーチの相性を、クライアントと共に見極める" },
+        { "id": "3.06", "status": "unchanged", "tier": 2, "en": "Partners with the client to identify or reconfirm what they want to accomplish in the session", "ja": "セッションで達成したいことを、クライアントと共に特定または再確認する" },
+        { "id": "3.07", "status": "unchanged", "tier": 2, "en": "Partners with the client to define what the client believes they need to address or resolve to achieve what they want to accomplish in the session", "ja": "セッションで達成したいことを実現するために、取り組むまたは解決する必要があるとクライアントが考えていることを、クライアントと共に定義する" },
+        { "id": "3.08", "status": "unchanged", "tier": 2, "en": "Partners with the client to define or reconfirm measures of success for what the client wants to accomplish in the coaching engagement or individual session", "ja": "エンゲージメント全体または各セッションで達成したいことについて、成功の指標をクライアントと共に定義または再確認する" },
+        { "id": "3.09", "status": "unchanged", "tier": 2, "en": "Partners with the client to manage the time and focus of the session", "ja": "セッションの時間と焦点を、クライアントと共に管理する" },
+        { "id": "3.10", "status": "unchanged", "tier": 2, "en": "Continues coaching in the direction of the client's desired outcome unless the client indicates otherwise", "ja": "クライアントが別の意向を示さない限り、クライアントが望む成果の方向に向けてコーチングを続ける" },
+        { "id": "3.11", "status": "revised", "tier": 2, "change": "end(終了する)→ close(閉じる)、honors the experience → respects the client and the coaching experience(クライアントへの敬意を明示)", "en": "Partners with the client to close the coaching relationship in a way that respects the client and the coaching experience", "ja": "クライアントとコーチングの体験に敬意を払う形で、コーチング関係を閉じることにクライアントと共に取り組む" },
+        { "id": "3.12", "status": "new", "tier": 1, "en": "Revisits the coaching agreement when necessary to ensure the coaching approach is meeting the client's needs", "ja": "コーチングのアプローチがクライアントのニーズを満たしていることを確実にするため、必要に応じてコーチング合意を見直す" }
+      ]
+    },
+    {
+      "id": 4,
+      "domain": "B",
+      "name": { "en": "Cultivates Trust and Safety", "ja": "信頼と安全を育む" },
+      "definition": {
+        "en": "Partners with the client to create a safe, supportive environment that allows the client to share freely. Maintains a relationship of mutual respect and trust.",
+        "ja": "クライアントが自由に共有できる、安全で支援的な環境をクライアントと共に作る。相互の敬意と信頼の関係を維持する。"
+      },
+      "definitionChanged": false,
+      "examNote": "変更なし(2019年のまま)。ただし4.04/4.05は「共感を示しつつ探求する」BEST選択肢の根拠として頻出。感情の無視・話題転換はWORSTの典型。",
+      "sub": [
+        { "id": "4.01", "status": "unchanged", "tier": 3, "en": "Seeks to understand the client within their context which may include their identity, environment, experiences, values and beliefs", "ja": "クライアントのアイデンティティ、環境、経験、価値観、信念を含みうる文脈の中で、クライアントを理解しようと努める" },
+        { "id": "4.02", "status": "unchanged", "tier": 3, "en": "Demonstrates respect for the client's identity, perceptions, style and language and adapts one's coaching to the client", "ja": "クライアントのアイデンティティ、認識、スタイル、言語に敬意を示し、自身のコーチングをクライアントに合わせる" },
+        { "id": "4.03", "status": "unchanged", "tier": 3, "en": "Acknowledges and respects the client's unique talents, insights and work in the coaching process", "ja": "コーチングのプロセスにおけるクライアント固有の才能、洞察、取り組みを認め、尊重する" },
+        { "id": "4.04", "status": "unchanged", "tier": 3, "en": "Shows support, empathy and concern for the client", "ja": "クライアントへのサポート、共感、関心を示す" },
+        { "id": "4.05", "status": "unchanged", "tier": 3, "en": "Acknowledges and supports the client's expression of feelings, perceptions, concerns, beliefs and suggestions", "ja": "クライアントが感情、認識、懸念、信念、提案を表現することを認め、支援する" },
+        { "id": "4.06", "status": "unchanged", "tier": 3, "en": "Demonstrates openness and transparency as a way to display vulnerability and build trust with the client", "ja": "弱さを見せる手段として開放性と透明性を示し、クライアントとの信頼を築く" }
+      ]
+    },
+    {
+      "id": 5,
+      "domain": "B",
+      "name": { "en": "Maintains Presence", "ja": "プレゼンスを維持する" },
+      "definition": {
+        "en": "Is fully conscious and present with the client, employing a style that is open, flexible, grounded and confident",
+        "ja": "開かれ、柔軟で、地に足がつき、自信のあるスタイルで、完全に意識的にクライアントと共にある"
+      },
+      "definitionChanged": false,
+      "examNote": "新規5.03は「クライアントだけでなく自分自身に何が起きているか」という双方向の気づき。番号ズレ(旧5.03〜5.06→新5.04〜5.07)に注意。",
+      "sub": [
+        { "id": "5.01", "status": "unchanged", "tier": 3, "en": "Remains focused, observant, empathetic and responsive to the client", "ja": "クライアントに対して、集中し、観察し、共感し、応答し続ける" },
+        { "id": "5.02", "status": "unchanged", "tier": 3, "en": "Demonstrates curiosity during the coaching process", "ja": "コーチングのプロセスを通じて好奇心を示す" },
+        { "id": "5.03", "status": "new", "tier": 1, "en": "Remains aware of what is emerging for self and client in the present moment", "ja": "いまこの瞬間に、自分自身とクライアントに何が立ち現れているかへの認識を保つ" },
+        { "id": "5.04", "status": "unchanged", "tier": 3, "oldId": "5.03", "en": "Manages one's emotions to stay present with the client", "ja": "クライアントと共にあり続けるために、自身の感情をマネジメントする" },
+        { "id": "5.05", "status": "unchanged", "tier": 3, "oldId": "5.04", "en": "Demonstrates confidence in working with strong client emotions during the coaching process", "ja": "コーチングのプロセスにおいて、クライアントの強い感情に自信を持って関わる" },
+        { "id": "5.06", "status": "unchanged", "tier": 3, "oldId": "5.05", "en": "Is comfortable working in a space of not knowing", "ja": "「わからない」という空間で取り組むことに心地よさを持つ" },
+        { "id": "5.07", "status": "unchanged", "tier": 3, "oldId": "5.06", "en": "Creates or allows space for silence, pause or reflection", "ja": "沈黙、間、内省のためのスペースを作る、または許容する" }
+      ]
+    },
+    {
+      "id": 6,
+      "domain": "C",
+      "name": { "en": "Listens Actively", "ja": "積極的に傾聴する" },
+      "definition": {
+        "en": "Focuses on what the client is and is not saying to fully understand what is being communicated in the context of the client systems and to support client self-expression",
+        "ja": "クライアントのシステム(関係性・環境のネットワーク)という文脈の中で伝えられていることを完全に理解し、クライアントの自己表現を支援するために、クライアントが語っていること・語っていないことに焦点を当てる"
+      },
+      "definitionChanged": false,
+      "examNote": "6.02/6.05の現在進行形化は「過去の発言の要約」でなく「いま進行中の対話への即応」を求める意図。6.03/6.04は「もっと深いものがある」場面で探求する選択肢(BEST)の根拠。",
+      "sub": [
+        { "id": "6.01", "status": "unchanged", "tier": 3, "en": "Considers the client's context, identity, environment, experiences, values and beliefs to enhance understanding of what the client is communicating", "ja": "クライアントの文脈、アイデンティティ、環境、経験、価値観、信念を考慮し、クライアントが伝えていることへの理解を深める" },
+        { "id": "6.02", "status": "revised", "tier": 2, "change": "what the client communicated → what the client is communicating(現在進行形化)", "en": "Reflects or summarizes what the client is communicating to ensure clarity and understanding", "ja": "明確さと理解を確実にするために、クライアントがいま伝えていることを言い換え、または要約する" },
+        { "id": "6.03", "status": "unchanged", "tier": 3, "en": "Recognizes and inquires when there is more to what the client is communicating", "ja": "クライアントが伝えていることの背後にさらに何かがあるとき、それを認識し、問いかける" },
+        { "id": "6.04", "status": "unchanged", "tier": 3, "en": "Notices, acknowledges and explores the client's emotions, energy shifts, non-verbal cues or other behaviors", "ja": "クライアントの感情、エネルギーの変化、非言語的なサイン、その他の行動に気づき、認め、探求する" },
+        { "id": "6.05", "status": "revised", "tier": 2, "change": "what is being communicated → what the client is communicating(現在進行形化)", "en": "Integrates the client's words, tone of voice and body language to determine the full meaning of what the client is communicating", "ja": "クライアントの言葉、声のトーン、ボディランゲージを統合し、クライアントが伝えていることの完全な意味を捉える" },
+        { "id": "6.06", "status": "unchanged", "tier": 3, "en": "Notices trends in the client's behaviors and emotions across sessions to discern themes and patterns", "ja": "セッションを越えたクライアントの行動と感情の傾向に気づき、テーマとパターンを識別する" }
+      ]
+    },
+    {
+      "id": 7,
+      "domain": "C",
+      "name": { "en": "Evokes Awareness", "ja": "気づきを引き起こす" },
+      "definition": {
+        "en": "Facilitates client insight and learning by using tools and techniques such as powerful questioning, silence, metaphor or analogy",
+        "ja": "パワフルな質問、沈黙、メタファー(隠喩)、アナロジー(類推)などのツールや技法を用いて、クライアントの洞察と学びを促進する"
+      },
+      "definitionChanged": false,
+      "examNote": "7.03(価値観・信念への質問)はWhoを扱うPCCレベルコーチングの核心。7.11のknowledgeは共有可、ただしwithout attachment(執着なく)が条件 — 助言・指示との境界が問われる。",
+      "sub": [
+        { "id": "7.01", "status": "unchanged", "tier": 3, "en": "Considers client experience when deciding what might be most useful", "ja": "何が最も役立つかを判断する際に、クライアントの経験を考慮する" },
+        { "id": "7.02", "status": "unchanged", "tier": 3, "en": "Challenges the client as a way to evoke awareness or insight", "ja": "気づきや洞察を引き起こす手段として、クライアントにチャレンジ(挑戦的な問いかけ)をする" },
+        { "id": "7.03", "status": "unchanged", "tier": 2, "en": "Asks questions about the client, such as their way of thinking, values, needs, wants and beliefs", "ja": "クライアントの思考様式、価値観、ニーズ、望み、信念など、クライアント自身についての質問をする" },
+        { "id": "7.04", "status": "unchanged", "tier": 3, "en": "Asks questions that help the client explore beyond current thinking", "ja": "クライアントが現在の思考を越えて探求するのを助ける質問をする" },
+        { "id": "7.05", "status": "unchanged", "tier": 3, "en": "Invites the client to share more about their experience in the moment", "ja": "いまこの瞬間の体験について、もっと話すようクライアントを招く" },
+        { "id": "7.06", "status": "unchanged", "tier": 3, "en": "Notices what is working to enhance client progress", "ja": "クライアントの前進を高めるために、何がうまく機能しているかに気づく" },
+        { "id": "7.07", "status": "unchanged", "tier": 3, "en": "Adjusts the coaching approach in response to the client's needs", "ja": "クライアントのニーズに応じて、コーチングのアプローチを調整する" },
+        { "id": "7.08", "status": "unchanged", "tier": 3, "en": "Helps the client identify factors that influence current and future patterns of behavior, thinking or emotion", "ja": "現在および将来の行動・思考・感情のパターンに影響を与える要因を、クライアントが特定するのを助ける" },
+        { "id": "7.09", "status": "unchanged", "tier": 3, "en": "Invites the client to generate ideas about how they can move forward and what they are willing or able to do", "ja": "どう前進できるか、何をする意志・能力があるかについて、クライアントがアイデアを生み出すよう招く" },
+        { "id": "7.10", "status": "unchanged", "tier": 3, "en": "Supports the client in reframing perspectives", "ja": "クライアントが視点をリフレーミング(再構成)するのを支援する" },
+        { "id": "7.11", "status": "revised", "tier": 1, "change": "observations, insights, feelings → observations, knowledge, feelings / new learning → new insights(「知識」の共有が明文化)", "en": "Shares observations, knowledge, and feelings, without attachment, that have the potential to create new insights for the client", "ja": "クライアントに新たな洞察を生み出す可能性のある観察、知識、感情を、執着なく共有する" }
+      ]
+    },
+    {
+      "id": 8,
+      "domain": "D",
+      "name": { "en": "Facilitates Client Growth", "ja": "クライアントの成長を促進する" },
+      "definition": {
+        "en": "Partners with the client to transform learning and insight into action. Promotes client autonomy in the coaching process.",
+        "ja": "学びと洞察を行動へ変換することにクライアントと共に取り組む。コーチングのプロセスにおけるクライアントの自律性を促進する。"
+      },
+      "definitionChanged": false,
+      "examNote": "8.07(新規)は3.12と対をなすエンゲージメント全体視点。8.08のcelebrate→acknowledgeは「コーチが祝う」より中立的な「承認」へ — クライアント主導の一貫テーマ。",
+      "sub": [
+        { "id": "8.01", "status": "unchanged", "tier": 3, "en": "Works with the client to integrate new awareness, insight or learning into their worldview and behaviors", "ja": "新しい気づき、洞察、学びをクライアントの世界観と行動に統合するよう、クライアントと取り組む" },
+        { "id": "8.02", "status": "unchanged", "tier": 3, "en": "Partners with the client to design goals, actions and accountability measures that integrate and expand new learning", "ja": "新しい学びを統合し拡張する目標、行動、アカウンタビリティの方法を、クライアントと共にデザインする" },
+        { "id": "8.03", "status": "unchanged", "tier": 3, "en": "Acknowledges and supports client autonomy in the design of goals, actions and methods of accountability", "ja": "目標、行動、アカウンタビリティの方法のデザインにおける、クライアントの自律性を認め、支援する" },
+        { "id": "8.04", "status": "unchanged", "tier": 3, "en": "Supports the client in identifying potential results or learning from identified action steps", "ja": "特定した行動ステップから得られうる成果や学びを、クライアントが特定するのを支援する" },
+        { "id": "8.05", "status": "unchanged", "tier": 3, "en": "Invites the client to consider how to move forward, including resources, support and potential barriers", "ja": "リソース、サポート、起こりうる障害を含め、どのように前進するかを検討するようクライアントを招く" },
+        { "id": "8.06", "status": "unchanged", "tier": 3, "en": "Partners with the client to summarize learning and insight within or between sessions", "ja": "セッション内またはセッション間の学びと洞察を要約することに、クライアントと共に取り組む" },
+        { "id": "8.07", "status": "new", "tier": 1, "en": "Partners with the client to integrate learning and sustain progress throughout the coaching engagement", "ja": "コーチングエンゲージメント全体を通じて、学びを統合し前進を維持することに、クライアントと共に取り組む" },
+        { "id": "8.08", "status": "revised", "tier": 1, "oldId": "8.07", "change": "Celebrates(祝う)→ Acknowledges(承認する)— より中立でクライアント主導の表現へ", "en": "Acknowledges the client's progress and successes", "ja": "クライアントの前進と成功を承認する" },
+        { "id": "8.09", "status": "unchanged", "tier": 3, "oldId": "8.08", "en": "Partners with the client to close the session", "ja": "セッションを閉じることに、クライアントと共に取り組む" }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Accountability", "ja": "アカウンタビリティ", "definitionJa": "コーチングの過程で合意したコミットメントと行動をやり遂げる責任", "priority": false },
+    { "term": "Agreement", "ja": "合意/契約", "definitionJa": "ICFプロフェッショナルとクライアント/スポンサーの間で確立される正式な文書。コーチングの目標、セッションの期間・頻度、守秘方針、支払条件、キャンセル規定、双方の責任などを含む", "priority": true },
+    { "term": "Analogy", "ja": "アナロジー(類推)", "definitionJa": "2つの事柄の類似性を示す比較。概念やプロセス、状況の説明・明確化に用いる", "priority": false },
+    { "term": "Autonomy", "ja": "自律性", "definitionJa": "クライアントが自らの価値観と信念に基づき、独立して意思決定し行動する力", "priority": true },
+    { "term": "Beliefs", "ja": "信念", "definitionJa": "クライアントが自己・他者・世界をどう見るかを形づくる、個人的な確信・前提・解釈", "priority": false },
+    { "term": "Bias", "ja": "バイアス", "definitionJa": "内面化された信念、価値観、選好、文化的前提によって形成される認識・解釈・判断の偏り。特定の考え、対象、集団、個人への好悪の傾向を生みうる", "priority": true },
+    { "term": "Body Language", "ja": "ボディランゲージ", "definitionJa": "身振り、表情、姿勢による非言語コミュニケーション。クライアントの感情や態度への洞察を与える", "priority": false },
+    { "term": "Challenges", "ja": "チャレンジ", "definitionJa": "クライアントの習慣的なパターン、前提、ナラティブを揺さぶるために、コーチが提供する思考を喚起する介入", "priority": true },
+    { "term": "Client", "ja": "クライアント", "definitionJa": "コーチングを受ける個人・チーム・グループのメンバー。コーチングやメンタリング、スーパービジョンを受けるコーチや、訓練中のコーチも含む", "priority": true },
+    { "term": "Client Systems", "ja": "クライアントシステム", "definitionJa": "クライアントの人生と意思決定に影響を与える、関係性と環境のネットワーク", "priority": false },
+    { "term": "Coach Supervisor (Coaching Supervisor)", "ja": "コーチングスーパーバイザー", "definitionJa": "コーチ(またはコーチのグループ)と内省的な対話と協働のプロセスに取り組み、個人的・専門的・倫理的な発達と学習を支援する経験豊富なコーチ", "priority": true },
+    { "term": "Coaching Approach", "ja": "コーチングアプローチ", "definitionJa": "クライアントの成長と発達を促進するためにコーチが用いる、具体的な方法と技法", "priority": false },
+    { "term": "Coaching Engagement", "ja": "コーチングエンゲージメント", "definitionJa": "ICFプロフェッショナルとクライアント/スポンサーの間の構造化された関わり。初期アセスメント、目標設定、定期セッション、進捗の追跡、成果の評価を含むコーチングプロセス全体", "priority": true },
+    { "term": "Coaching Philosophy", "ja": "コーチング哲学", "definitionJa": "コーチの実践とクライアントとの関わりを導く、基盤となる理論・信念・原則", "priority": true },
+    { "term": "Coaching Relationship", "ja": "コーチング関係", "definitionJa": "各当事者の責任と期待を定める合意または契約のもとで、ICFプロフェッショナルとクライアント/スポンサーが確立する関係", "priority": false },
+    { "term": "Confidentiality", "ja": "守秘義務", "definitionJa": "コーチング関係の中や周辺で得られたあらゆる情報の保護。ただし法的理由・要件、危害のおそれ、クライアントの書面による開示同意がある場合を除く", "priority": true },
+    { "term": "Context", "ja": "文脈", "definitionJa": "人が自己・他者・世界を理解する仕方を形づくる、状況・経験・文化・アイデンティティ・環境・世界観の固有の組み合わせ", "priority": true },
+    { "term": "Culture", "ja": "文化", "definitionJa": "集団を集団として定義づけ、行動と意思決定に影響を与える、共有された価値観・信念・言語・コミュニケーション・規範・慣習", "priority": false },
+    { "term": "Empathy", "ja": "共感", "definitionJa": "他者の感情を理解し、分かち合う能力", "priority": false },
+    { "term": "Energy Shifts", "ja": "エネルギーの変化", "definitionJa": "クライアントの感情的・身体的エネルギーレベルの変化。コーチングへの取り組みや前進に影響しうる", "priority": true },
+    { "term": "Environment", "ja": "環境", "definitionJa": "クライアントの経験と意思決定に影響を与える、物理的・社会的な周囲の状況", "priority": false },
+    { "term": "Experiences", "ja": "経験", "definitionJa": "クライアントの認識・信念・行動を形づくる出来事や相互作用", "priority": false },
+    { "term": "Grounded", "ja": "地に足がついた", "definitionJa": "安定し中心が定まった状態。特にセッション中に冷静さと集中を保つコーチの能力を指す", "priority": false },
+    { "term": "Helping/Support Professions", "ja": "支援専門職", "definitionJa": "カウンセリング、セラピー、ソーシャルワークなど、個人に援助と支援を提供する分野。コーチングの実践と重なる場合がある", "priority": false },
+    { "term": "Identity", "ja": "アイデンティティ", "definitionJa": "クライアントの自己感覚。価値観、信念、文化的背景、役割、生きてきた経験、パーソナリティ、世界の中での自己の見方・定義の仕方を含む", "priority": true },
+    { "term": "Insights", "ja": "洞察", "definitionJa": "コーチングの過程で生まれ、個人的成長につながる新しい理解や気づき", "priority": false },
+    { "term": "Knowledge", "ja": "知識", "definitionJa": "学習、観察、実践、直接の経験を通じて得られる情報やスキル(7.11の改訂で登場した重要語)", "priority": true },
+    { "term": "Measure of Success", "ja": "成功の指標", "definitionJa": "コーチングプロセスの有効性と成果を評価するために用いる基準", "priority": false },
+    { "term": "Mentor Coach", "ja": "メンターコーチ", "definitionJa": "観察または録音されたコーチングセッションに基づきフィードバックを提供し、ICFコアコンピテンシーに沿って相手のコーチ独自のスタイルとスキルの発達を支援する、協働的学習プロセス(メンターコーチング)を提供する経験豊富なコーチ", "priority": true },
+    { "term": "Metaphor", "ja": "メタファー(隠喩)", "definitionJa": "ある事柄を別の事柄として描写し、暗黙の比較を作る修辞。クライアントが経験・感情・状況を、より馴染みのある鮮明な概念と関連づけて理解するのを助ける", "priority": false },
+    { "term": "Observations", "ja": "観察", "definitionJa": "クライアントの行動や相互作用のパターンに気づき、解釈する行為", "priority": false },
+    { "term": "Partners (with) / Partnering", "ja": "パートナーとして関わる", "definitionJa": "コーチとクライアントが、クライアント中心の共通の目標に向けて協働すること。コーチングプロセスにおけるクライアントの自律性を支持し、励まし、尊重する(BEST選択肢の最重要キーワード)", "priority": true },
+    { "term": "Perceptions", "ja": "認識", "definitionJa": "クライアントが経験と周囲の状況を解釈し理解する仕方", "priority": false },
+    { "term": "Powerful Questioning", "ja": "パワフルな質問", "definitionJa": "クライアントのより深い思考と内省を刺激する、思考喚起的な質問の活用", "priority": false },
+    { "term": "Presence", "ja": "プレゼンス", "definitionJa": "セッション中、クライアントに完全に注意を向け、関わり続けるコーチの能力", "priority": true },
+    { "term": "Progress", "ja": "前進", "definitionJa": "コーチングプロセスを通じたクライアントの目標と成長における進歩や改善", "priority": false },
+    { "term": "Reflective Practice", "ja": "内省的実践", "definitionJa": "コーチングのスキルと有効性を高めるために、自己を省察し、自身の経験から学ぶプロセス", "priority": true },
+    { "term": "Reframing Perspective", "ja": "視点のリフレーミング", "definitionJa": "クライアントが状況・信念・経験を新しい見方で捉え、新たな意味・洞察・可能性を発見できるよう支援すること", "priority": true },
+    { "term": "Manage One's Emotions", "ja": "感情のマネジメント", "definitionJa": "自身の感情的反応を、健全かつ意図的な方法で認識し、理解し、扱う能力(regulateからの変更語)", "priority": true },
+    { "term": "Session", "ja": "セッション", "definitionJa": "コーチとクライアントがコーチングの対話を行う時間", "priority": false },
+    { "term": "Sponsor", "ja": "スポンサー", "definitionJa": "提供されるコーチングサービスの対価を支払う、手配する、または内容を定める主体(その代表者を含む)または個人。未成年者の親権者を含む", "priority": true },
+    { "term": "Stakeholder", "ja": "ステークホルダー", "definitionJa": "通常は組織内で、クライアントのコーチングによる成長に利害・関心を持つ個人", "priority": true },
+    { "term": "Strong Client Emotion", "ja": "クライアントの強い感情", "definitionJa": "セッション中にクライアントが表出する激しい感情的反応や体験", "priority": false },
+    { "term": "Style", "ja": "スタイル", "definitionJa": "コーチがクライアントと関わり、セッションを進める独自のやり方", "priority": false },
+    { "term": "Success", "ja": "成功", "definitionJa": "コーチングプロセスを通じた目標の達成と肯定的な成果", "priority": false },
+    { "term": "Technology", "ja": "テクノロジー", "definitionJa": "コーチングプロセスを高めるためにコーチが用いるツール、プラットフォーム、システム。デジタルコーチングプラットフォーム、セルフコーチングアプリ、ビデオ会議ツール、目標追跡・コミュニケーション・進捗モニタリングを支援するAIシステムを含みうる(2025年新設の重要語)", "priority": true },
+    { "term": "Value or Values", "ja": "価値観", "definitionJa": "人の行動と意思決定を導く原則と基準", "priority": false },
+    { "term": "Well-Being", "ja": "ウェルビーイング", "definitionJa": "レジリエンス、ポジティブな感情、人生の課題への効果的な対処を含む、心身の健康と幸福の全体的な状態(2.07の改訂で登場)", "priority": true },
+    { "term": "Without Attachment", "ja": "執着なく", "definitionJa": "特定の結果に過度に投資することなくコーチングのプロセスに関わる実践。柔軟性と開放性を可能にする(7.11の条件語)", "priority": true },
+    { "term": "Worldview", "ja": "世界観", "definitionJa": "人が世界を見て解釈する全体的な視点。その人の信念・価値観・行動に影響を与える", "priority": false }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "title": "2025 ICF Code of Ethics Bilingual Data",
+    "source": "ICF official PDF (Board approved October 2024, effective April 1 2025, Revised May 2026)",
+    "dataVersion": "1.0",
+    "generated": "2026-07-11",
+    "language": ["en", "ja"],
+    "examVersionNote": "新試験(2026年〜)は更新版倫理規定を組み込むとICFが公式発表。ただしICFの一部ページには旧試験向けの「2020年版使用」記載が残存。受験資格通知の時点で準拠バージョンを必ず確認すること。"
+  },
+  "structure": [
+    { "part": 1, "en": "Purpose", "ja": "目的" },
+    { "part": 2, "en": "ICF Core Values and Ethical Principles", "ja": "ICFコアバリューと倫理原則" },
+    { "part": 3, "en": "Commitments for All Within the ICF Ecosystem", "ja": "エコシステム内の全員のコミットメント(2025年新設)" },
+    { "part": 4, "en": "Ethical Standards for ICF Professionals", "ja": "ICFプロフェッショナルの倫理基準(5セクション・24基準)" },
+    { "part": 5, "en": "The Pledge of Ethics", "ja": "倫理の誓約" }
+  ],
+  "changesFrom2020": [
+    "適用範囲をICFエコシステム全体に拡大(オプトアウト・修正・削除は不可)",
+    "4つのコアバリューと実践行動を規定本文に全文収載(旧版はリンクのみ)",
+    "Part 3「エコシステム内の全員のコミットメント」を新設",
+    "倫理基準を旧4セクション28基準からテーマ別5セクション24基準へ再編・再番号化",
+    "テクノロジー/AIに関する基準(2.5)を明文化",
+    "多重役割の開示責任(3.7)を明文化",
+    "付録(主要用語の定義+その他用語集)を新設"
+  ],
+  "purposeSummary": {
+    "ja": [
+      "ICFは6つのファミリー組織(FO)から成り、全体でICFエコシステムを構成する",
+      "本規定は、ICFプロフェッショナルとして行動しているか否かにかかわらず、エコシステム内の全員(プロフェッショナル、スタッフ、ボランティア、理事、コミュニティリーダー、委員会メンバー等)に適用される",
+      "規定の機能: ①行動基準の設定、②倫理的な内省・教育・意思決定の指針、③倫理行動審査(ECR)プロセスによる裁定、④認定プログラムの倫理教育の基盤",
+      "困難な決断を伴う場合でも「DO GOOD(善を行う)」原則を貫く",
+      "資格保有者全員に継続的な倫理教育が義務づけられる",
+      "誰もオプトアウトできず、規定のいかなる条項の削除・修正・変更も許されない"
+    ]
+  },
+  "coreValues": [
+    {
+      "id": "professionalism",
+      "en": "Professionalism",
+      "ja": "専門性",
+      "definition": {
+        "en": "A commitment to a coaching mindset and professional quality that encompasses responsibility, respect, integrity, competence, and excellence.",
+        "ja": "責任、敬意、誠実さ、力量、卓越性を包含する、コーチングマインドセットと専門的な質へのコミットメント"
+      },
+      "behaviorsJa": [
+        "あらゆる職業上のやり取りで、職業行動を人間性の価値とコーチングマインドセットに一貫して整合させる",
+        "発言において真実かつ正確である",
+        "生涯にわたる専門的学習と自己成長にコミットする",
+        "クライアント、受講生、ICFプロフェッショナルの継続的な成長を支援する",
+        "自らのコミットメントを果たす",
+        "倫理的ジレンマに気づき、ICF倫理規定に従って対応する",
+        "コアコンピテンシーに示される知識基盤に貢献し、専門性とスキルを共有する",
+        "困難に直面してもレジリエントで自信を持つ",
+        "コーチングに関わるビジネスで敬意と透明性をもって行動する",
+        "職業上のやり取りで明確かつ正確な表明を行う",
+        "誠実さ、勇気、行動の一貫性、倫理的実践、最高水準にコミットする"
+      ]
+    },
+    {
+      "id": "collaboration",
+      "en": "Collaboration",
+      "ja": "協働",
+      "definition": {
+        "en": "A commitment to developing social connection and community building.",
+        "ja": "社会的つながりとコミュニティ構築を発展させることへのコミットメント"
+      },
+      "behaviorsJa": [
+        "共同の創造性と工夫を育み、プロフェッショナルコーチングの推進に向けてコミットし前進する",
+        "複数の社会的アイデンティティグループの内外を問わず、他者とパートナーシップを組む",
+        "集団的な取り組みで自らの参加のあり方に自覚的・意図的である",
+        "クライアントやスポンサーに関わる他のICFプロフェッショナルと協力する",
+        "関連する専門職・団体・他のコーチング組織の人々と連携し対話する"
+      ]
+    },
+    {
+      "id": "humanity",
+      "en": "Humanity",
+      "ja": "人間性",
+      "definition": {
+        "en": "A commitment to being humane, kind, compassionate, and respectful towards others.",
+        "ja": "他者に対して人間らしく、親切で、思いやりがあり、敬意をもって接することへのコミットメント"
+      },
+      "behaviorsJa": [
+        "人間として完璧である必要はないと受け入れ、不完全さの表現を開放性と自己受容の文化を広げる機会とする",
+        "常に学ぶべきことがあると知り、他の視点に開かれている",
+        "誠実さ、透明性、明確さを支える本物の関係を築く",
+        "自己認識を継続的に探求し高める",
+        "自らの過ちを認め、引き受ける意志を持つ",
+        "自らの行動に責任を持ち、そこから学ぶ",
+        "自らの成果について謙虚である",
+        "優越を示唆する行動やコミュニケーションを避ける",
+        "包摂性、尊厳、自己価値、人権にコミットする"
+      ]
+    },
+    {
+      "id": "equity",
+      "en": "Equity",
+      "ja": "公平性",
+      "definition": {
+        "en": "A commitment to using a coaching mindset to explore and understand the needs of others so I can practice equitable processes at all times that create equality for all.",
+        "ja": "コーチングマインドセットを用いて他者のニーズを探求・理解し、すべての人に平等をもたらす公平なプロセスを常に実践することへのコミットメント"
+      },
+      "behaviorsJa": [
+        "あらゆるアイデンティティグループとその貢献を認め、尊重する",
+        "すべての人を同じ尊厳と公正さをもって扱う",
+        "自他の意識的・無意識的バイアスのシステム的パターンに気づきをもたらす",
+        "社会的多様性、システム的平等、システム的抑圧がコーチング専門職にどう現れるかを探求する",
+        "コーチ-クライアント、トレーナー-受講生、メンター-コーチ、スーパーバイザー-コーチのすべての関係で平等とパートナーシップを維持する"
+      ]
+    }
+  ],
+  "commitmentsJa": [
+    "グローバルに考え、思考・行動・発言において勇気を持ち、自らの影響を自覚し、結果の責任を引き受けることで、誠実さとアカウンタビリティをもって注意深く職務を遂行する",
+    "継続的な個人的・専門的・倫理的成長を通じて卓越性にコミットする",
+    "文化的フィルターに気を配り、開かれた対話を通じて自らと異なる文化への敬意を示す",
+    "バイアス、力の力学、システム的抑圧が関係性に与える影響への認識を保ち、継続教育と対話を通じて積極的に対処する",
+    "継続的な自己省察と自己認識の向上を通じて倫理的な成長と成熟を育む。倫理的ジレンマが生じたら必要な支援を求める",
+    "他者の非倫理的な行為に気づいた場合、敬意をもって懸念を伝えようと試み、必要に応じて倫理的助言を求める",
+    "規定へのアクセスを提供することで、倫理的責任を知るべき人々に伝える",
+    "倫理的にふるまうとは、規定に書かれていること以上のことを意味すると受け入れる"
+  ],
+  "sections": [
+    { "id": 1, "en": "Agreements for Client and/or Sponsor Engagement", "ja": "クライアント/スポンサーとのエンゲージメントに関する合意" },
+    { "id": 2, "en": "Confidentiality and Legal Compliance", "ja": "守秘義務と法令遵守" },
+    { "id": 3, "en": "Professional Conduct and Conflicts of Interest", "ja": "職業上の行動と利益相反" },
+    { "id": 4, "en": "Commitment to Delivering Consistent Value", "ja": "一貫した価値の提供へのコミットメント" },
+    { "id": 5, "en": "Professional Integrity and Accountability", "ja": "職業的誠実さとアカウンタビリティ" }
+  ],
+  "standards": [
+    {
+      "id": "1.1", "section": 1, "tier": 2, "isNew": false,
+      "en": "Communicate (before coaching begins) with coaching client(s), sponsor(s), and/or other involved parties that the coach is in a direct relationship with to explain the nature of coaching and to co-create a coaching agreement regarding roles, responsibilities, confidentiality, financial arrangements, and other aspects of the coaching engagement.",
+      "ja": "コーチング開始前に、クライアント、スポンサー、その他直接関係する当事者と対話し、コーチングの性質を説明し、役割、責任、守秘義務、金銭的取り決め、その他のエンゲージメントの側面に関するコーチング合意を共に作る"
+    },
+    {
+      "id": "1.2", "section": 1, "tier": 2, "isNew": false,
+      "en": "Respect all parties' right to terminate the coaching relationship at any point for any reason during the coaching engagement, subject to the provisions of the agreement.",
+      "ja": "合意の条項に従い、コーチングエンゲージメント中のいかなる時点でも、いかなる理由でも、すべての当事者がコーチング関係を終了する権利を尊重する"
+    },
+    {
+      "id": "2.1", "section": 2, "tier": 2, "isNew": false,
+      "en": "Maintain the strictest level of confidentiality with all parties involved, regardless of the role I am fulfilling.",
+      "ja": "自分がどの役割を担っているかにかかわらず、関係するすべての当事者との間で最も厳格なレベルの守秘を維持する"
+    },
+    {
+      "id": "2.2", "section": 2, "tier": 2, "isNew": false,
+      "en": "Have a clear agreement about what information is exchanged and how it is exchanged among all parties involved during all coaching engagements.",
+      "ja": "すべてのエンゲージメントにおいて、どの情報が、どのように当事者間で交換されるかについて明確な合意を持つ"
+    },
+    {
+      "id": "2.3", "section": 2, "tier": 1, "isNew": false,
+      "examNote": "守秘義務の例外4類型(違法行為/法律上の要求/裁判所命令・召喚状/自己または他者への差し迫った危険)は最頻出の暗記事項。",
+      "en": "Have a clear agreement with client(s), sponsor(s), and other involved parties about what confidential information may need to be disclosed to the appropriate authorities, e.g., illegal activity, required by law, valid court order or subpoena; or imminent/likely risk of danger to self or to others.",
+      "ja": "どのような守秘情報が当局等に開示されうるかについて、クライアント、スポンサー、その他の当事者と明確な合意を持つ。例: 違法行為、法律上の要求、有効な裁判所命令や召喚状、自己または他者への差し迫った/起こりうる危険"
+    },
+    {
+      "id": "2.4", "section": 2, "tier": 2, "isNew": false,
+      "en": "Maintain, store, and dispose of any records, including electronic files and communications, in a manner that promotes confidentiality, security, and privacy, and complies with applicable laws and agreements.",
+      "ja": "電子ファイルや通信を含むあらゆる記録を、守秘・セキュリティ・プライバシーを守り、適用法令と合意に従う方法で管理・保存・廃棄する"
+    },
+    {
+      "id": "2.5", "section": 2, "tier": 1, "isNew": true,
+      "examNote": "AI時代の新基準。文字起こしAIやコーチングプラットフォーム利用シナリオでは「クライアントとの合意(2.2)+技術を通じた義務の履行(2.5)」の組み合わせで判断。AI利用の開示はベストプラクティス。",
+      "en": "Fulfill my ethical and legal obligations to my coaching client(s), sponsor(s), colleagues, and to the public at large directly and through any technology systems I may utilize (i.e. technology-assisted coaching tools, databases, platforms, software, and artificial intelligence).",
+      "ja": "クライアント、スポンサー、同僚、社会全体に対する倫理的・法的義務を、直接に、また自分が利用するテクノロジーシステム(コーチング支援ツール、データベース、プラットフォーム、ソフトウェア、AI)を通じて果たす"
+    },
+    {
+      "id": "2.6", "section": 2, "tier": 3, "isNew": false,
+      "en": "Am responsible for my support personnel's adherence to the relevant standards of the Code of Ethics.",
+      "ja": "自分のサポート要員(アシスタント等)が本規定の関連基準を守ることに責任を持つ"
+    },
+    {
+      "id": "2.7", "section": 2, "tier": 3, "isNew": false,
+      "en": "Maintain the privacy of ICF professionals and use of their contact information (email addresses, telephone numbers, and so on) only as authorized by ICF or the ICF professional.",
+      "ja": "ICFプロフェッショナルのプライバシーを守り、連絡先情報はICFまたは本人が許可した場合にのみ使用する"
+    },
+    {
+      "id": "2.8", "section": 2, "tier": 3, "isNew": false,
+      "en": "Comply with copyright laws and recognize and honor the contributions and intellectual property of others, only claiming ownership of my own material.",
+      "ja": "著作権法を遵守し、他者の貢献と知的財産を認めて尊重し、自分の著作物についてのみ所有権を主張する"
+    },
+    {
+      "id": "3.1", "section": 3, "tier": 2, "isNew": false,
+      "en": "Am aware of and discuss with all involved parties the implications of having multiple agreements and relationships, and the potential for conflicts of interest.",
+      "ja": "複数の合意・関係を持つことの影響と、利益相反の可能性に自覚的であり、関係するすべての当事者と話し合う"
+    },
+    {
+      "id": "3.2", "section": 3, "tier": 2, "isNew": false,
+      "en": "Manage conflicts of interest and potential conflicts of interest with coaching client(s) and sponsor(s) through self-reflection, coaching agreement(s), and ongoing dialogue. This includes addressing organizational roles, responsibilities, relationships, records, confidentiality, and other reporting requirements.",
+      "ja": "利益相反(潜在的なものを含む)を、自己省察、コーチング合意、継続的な対話を通じてマネジメントする。組織上の役割、責任、関係、記録、守秘、報告要件への対処を含む"
+    },
+    {
+      "id": "3.3", "section": 3, "tier": 2, "isNew": false,
+      "en": "Resolve any conflict of interest or potential conflict of interest by working through the issue with relevant parties, seeking professional assistance, or suspending or ending the professional relationship.",
+      "ja": "利益相反を、関係者との協議、専門的支援の要請、または関係の停止・終了によって解決する"
+    },
+    {
+      "id": "3.4", "section": 3, "tier": 2, "isNew": false,
+      "en": "Hold responsibility for being aware of and setting clear, appropriate, and culturally sensitive boundaries that govern professional interactions, physical or otherwise.",
+      "ja": "職業上の相互作用(物理的なものを含む)を律する、明確で適切かつ文化的配慮のある境界を設定する責任を持つ"
+    },
+    {
+      "id": "3.5", "section": 3, "tier": 2, "isNew": false,
+      "en": "Maintain fairness by being aware of my biases and addressing them so that I do not discriminate toward others based on race, color, gender identity, sexual orientation, socio-economic status, age, spiritual practice, ability, and other groups, classes, and categories of human differences.",
+      "ja": "自らのバイアスに自覚的でありそれに対処することで公正さを保ち、人種、肌の色、性自認、性的指向、社会経済的地位、年齢、宗教的実践、能力その他の人間の違いに基づいて差別しない"
+    },
+    {
+      "id": "3.6", "section": 3, "tier": 1, "isNew": false,
+      "examNote": "性的・恋愛的関係の全面禁止。明確なルールなので、違反選択肢は即WORST候補。関係の変化を察知したら対処または中止。",
+      "en": "Am mindful of the level of intimacy in the coaching relationship. I do not participate in any sexual or romantic relationship with client(s) or sponsor(s). If I detect a shift in the relationship, I take appropriate action to address the issue or cancel the coaching engagement.",
+      "ja": "コーチング関係の親密さのレベルに注意を払う。クライアントやスポンサーとの性的・恋愛的関係を一切持たない。関係の変化を察知した場合は、問題に対処するか、エンゲージメントを中止する適切な行動を取る"
+    },
+    {
+      "id": "3.7", "section": 3, "tier": 1, "isNew": true,
+      "examNote": "2025年版の目玉。コーチが研修講師・HR・セラピスト等を兼ねるシナリオで、未開示のまま役割を混在させる選択肢=WORST。組織内コーチ(本部長兼コーチ等)に直結。",
+      "en": "Understand that ICF professionals often serve in multiple professional roles based on prior training and/or experience (i.e. mentor, therapist, HR specialist, assessor), and it is my responsibility to disclose to the client when I am acting in a capacity other than the role of an ICF professional.",
+      "ja": "ICFプロフェッショナルは事前の訓練や経験に基づき複数の職業的役割(メンター、セラピスト、HR専門家、アセッサー等)を担うことが多いと理解し、ICFプロフェッショナル以外の役割で行動するときは、それをクライアントに開示する責任が自分にある"
+    },
+    {
+      "id": "3.8", "section": 3, "tier": 1, "isNew": false,
+      "examNote": "紹介料・利益の開示義務。隠す=WORST。",
+      "en": "Disclose to Client(s) the information of compensation and benefits that have been paid/received or will be paid/received for referrals.",
+      "ja": "紹介(リファーラル)に関して支払った/受け取った(または支払う/受け取る予定の)報酬や利益の情報をクライアントに開示する"
+    },
+    {
+      "id": "4.1", "section": 4, "tier": 2, "isNew": false,
+      "en": "Am aware of and, in partnership with my client, actively manage any power or status differential between us that may be caused by cultural, relational, psychological, or contextual issues.",
+      "ja": "文化的、関係的、心理的、文脈的な要因から生じうるクライアントとの間の力や地位の差に自覚的であり、クライアントとのパートナーシップのもとで積極的にマネジメントする"
+    },
+    {
+      "id": "4.2", "section": 4, "tier": 2, "isNew": false,
+      "examNote": "コーチ自身の限界(体調・私生活の危機等)。認識→支援を求める→必要なら停止・終了。隠して続行=WORST。",
+      "en": "Recognize my personal limitations or circumstances that may impair my coaching performance or professional commitments. I will seek support if necessary, including relevant professional guidance. This may require suspending or terminating my coaching relationship(s).",
+      "ja": "コーチングのパフォーマンスや職業上のコミットメントを損ないうる自らの限界や事情を認識する。必要なら専門的助言を含む支援を求める。コーチング関係の停止や終了が必要になる場合もある"
+    },
+    {
+      "id": "4.3", "section": 4, "tier": 1, "isNew": false,
+      "examNote": "「コーチングが機能していない」「クライアントにセラピーが必要」シナリオの根拠。黙って続ける=WORST、一方的に打ち切る=WORST、話し合って適切にリファー=BEST。CC 1.06/1.07と重なる。",
+      "en": "Remain alert to indications that there might be a shift in the value received from the coaching relationship and discuss this with the client. If appropriate, explore changes in the coaching relationship and/or the potential for a different coach, professional, or resource.",
+      "ja": "コーチング関係から得られる価値に変化の兆しがないか注意を保ち、クライアントと話し合う。適切であれば、関係の変更や、別のコーチ・専門家・リソースの可能性を探る"
+    },
+    {
+      "id": "5.1", "section": 5, "tier": 1, "isNew": false,
+      "examNote": "資格の誇大表示、力量の範囲外の活動が問われるシナリオの根拠。",
+      "en": "Accurately identify my coaching qualifications and work within the boundaries of my level of coaching competency, expertise, experience, training, certifications, and my ICF credential.",
+      "ja": "自らのコーチング資格を正確に示し、自分のコンピテンシー、専門性、経験、訓練、認定、ICF資格のレベルの範囲内で活動する"
+    },
+    {
+      "id": "5.2", "section": 5, "tier": 2, "isNew": false,
+      "en": "Make verbal and written statements that are true and accurate about what I offer as an ICF professional, what is offered by ICF, the coaching profession, and the potential value of coaching.",
+      "ja": "自分がICFプロフェッショナルとして提供するもの、ICFが提供するもの、コーチング専門職、コーチングの潜在的価値について、真実で正確な口頭・書面の表明を行う"
+    },
+    {
+      "id": "5.3", "section": 5, "tier": 2, "isNew": false,
+      "examNote": "「doing good vs avoiding bad」のフレーズ自体がMCQで問われうる。ECRによる制裁(追加教育、メンタリング、スーパービジョン、会員資格・資格の喪失)も知識ポイント。",
+      "en": "Adhere to the philosophy of 'doing good' versus 'avoiding bad,' recognizing the impact of my professional conduct on my clients, stakeholders, the coaching profession, and society. I understand that ICF may, at its discretion and according to the ECR process, hold me accountable for violations of the ICF Code of Ethics. I further agree that my accountability to ICF may include sanctions for any violation, such as mandatory additional coach education, mentoring, supervision, or loss of my ICF membership and/or ICF credentials.",
+      "ja": "「悪を避ける」ではなく「善を行う(doing good)」哲学に従い、自らの職業行動がクライアント、ステークホルダー、コーチング専門職、社会に与える影響を認識する。ICFがECRプロセスに従い規定違反の責任を問いうること、制裁(追加教育、メンタリング、スーパービジョン、会員資格・ICF資格の喪失など)がありうることに同意する"
+    }
+  ],
+  "pledge": {
+    "en": "While fulfilling any role within the ICF ecosystem, I promise to uphold my ethical obligations by adhering to the ICF Code of Ethics in all my professional interactions. I commit to doing my best to represent the integrity and professional reputation of coaching and the ICF.",
+    "ja": "ICFエコシステム内のいかなる役割を果たすときも、私はすべての職業上のやり取りにおいてICF倫理規定を遵守し、倫理的義務を守ることを約束します。コーチングとICFの誠実さと職業的評判を体現するために最善を尽くすことを誓います。"
+  },
+  "keyDefinitions": [
+    { "term": "Artificial Intelligence", "ja": "人工知能(AI)", "definitionJa": "コンピュータ等のデジタル機器が人間の知能と問題解決能力を模倣することを可能にする、あらゆるアルゴリズムまたは機械ベースの技術", "refs": ["2.5"], "priority": true },
+    { "term": "Client", "ja": "クライアント", "definitionJa": "コーチングを受ける個人・チーム・グループのメンバー、コーチング/メンタリング/スーパービジョンを受けるコーチ、訓練中のコーチ", "refs": ["1.1", "2.3", "2.5", "3.2", "3.6", "3.7", "3.8", "4.1", "4.3"], "priority": false },
+    { "term": "Coaching", "ja": "コーチング", "definitionJa": "思考を刺激する創造的なプロセスを通じてクライアントとパートナーシップを組み、彼らの個人的・職業的な可能性を最大化するよう鼓舞すること(ICF公式定義)", "refs": ["Part 4"], "priority": true },
+    { "term": "Coaching Agreement", "ja": "コーチング合意", "definitionJa": "ICFプロフェッショナルとクライアント/スポンサーの間で確立される正式な文書。目標、セッションの期間・頻度、守秘方針、支払条件、キャンセル規定、双方の責任などを含む", "refs": ["1.1", "1.2", "2.2", "2.3", "3.1", "3.2"], "priority": false },
+    { "term": "Coaching Engagement", "ja": "コーチングエンゲージメント", "definitionJa": "初期アセスメント、目標設定、定期セッション、進捗の追跡、成果の評価を含むコーチングプロセス全体の構造化された関わり", "refs": ["1.1", "2.2", "3.6"], "priority": false },
+    { "term": "Coaching Relationship", "ja": "コーチング関係", "definitionJa": "各当事者の責任と期待を定める合意のもとで確立される関係", "refs": ["1.2", "3.1", "3.2", "3.3", "3.6", "4.2", "4.3"], "priority": false },
+    { "term": "Coach Supervisor", "ja": "コーチングスーパーバイザー", "definitionJa": "コーチ(またはグループ)と内省的対話と協働のプロセスに取り組み、個人的・専門的・倫理的な発達と学習を支援する経験豊富なコーチ", "refs": ["Part 1", "Part 2"], "priority": false },
+    { "term": "Code", "ja": "規定", "definitionJa": "本文書(目的、コアバリューと倫理原則、コミットメント、基準、主要定義、用語集、誓約を含む)", "refs": [], "priority": false },
+    { "term": "Confidentiality", "ja": "守秘義務", "definitionJa": "コーチング関係の中や周辺で得られたあらゆる情報の保護。ただし法的理由・要件、危害のおそれ、クライアントの書面による開示同意がある場合を除く", "refs": ["1.1", "2.1", "2.3", "2.4", "3.2"], "priority": true },
+    { "term": "Conflict of Interest", "ja": "利益相反", "definitionJa": "複数の利害に関与し、一方の利害に応えることが他方と対立しうる状況。金銭的、個人的、内在的、職業的な相反や、認識上の相反を含む", "refs": ["3.1", "3.2", "3.3"], "priority": true },
+    { "term": "Core Competencies", "ja": "コアコンピテンシー", "definitionJa": "プロフェッショナルコーチの具体的スキル", "refs": ["Part 1", "Part 2"], "priority": false },
+    { "term": "Equality", "ja": "平等", "definitionJa": "人種、民族、出身国、肌の色、性別、性的指向、性自認、年齢、宗教、移民の地位、心身の障害その他の違いにかかわらず、すべての人が包摂とリソース・機会へのアクセスを経験する状態", "refs": ["Part 2", "3.5"], "priority": false },
+    { "term": "ICF Accredited Coaching Education", "ja": "ICF認定コーチング教育", "definitionJa": "ICFの厳格な審査を経て、カリキュラムがICFのコーチング定義・コアコンピテンシー・倫理規定に整合すると示された教育機関のプログラム", "refs": ["Part 1", "5.1"], "priority": false },
+    { "term": "ICF Credential", "ja": "ICF資格", "definitionJa": "一定の基準と要件を満たしたことを示す職業認定。ACC、PCC、MCC", "refs": ["Part 1", "5.1"], "priority": false },
+    { "term": "ICF Ecosystem", "ja": "ICFエコシステム", "definitionJa": "6つのファミリー組織(FO)の総体。ICF Global Board of Directorsの傘下", "refs": ["Part 1"], "priority": true },
+    { "term": "ICF Professional", "ja": "ICFプロフェッショナル", "definitionJa": "ICF会員および/またはICF資格保有者として自らを示す個人。コーチ、スーパーバイザー、メンターコーチ、トレーナー、訓練中のコーチ、理事、ボランティア、リーダー等の役割を含む", "refs": ["Part 1", "Part 2", "Part 4", "2.7", "5.2"], "priority": true },
+    { "term": "ICF Staff", "ja": "ICFスタッフ", "definitionJa": "ICFまたはICFが契約する管理会社に雇用・契約され、管理・運営サービスを提供する者", "refs": ["Part 1"], "priority": false },
+    { "term": "Intellectual Property", "ja": "知的財産", "definitionJa": "創作者・所有者の財産として法的に認められる知的創造物。無断使用・侵害から法で保護される", "refs": ["2.8"], "priority": false },
+    { "term": "Legal", "ja": "法令", "definitionJa": "コーチが実践する国の法律の遵守", "refs": ["Part 4", "2.2", "2.5"], "priority": false },
+    { "term": "Mentor Coach", "ja": "メンターコーチ", "definitionJa": "観察・録音されたセッションに基づくフィードバックを通じて、コアコンピテンシーに沿って相手のコーチのスタイルとスキルの発達を支援する経験豊富なコーチ", "refs": ["Part 1", "Part 2", "3.7"], "priority": false },
+    { "term": "Sponsor", "ja": "スポンサー", "definitionJa": "提供されるコーチングサービスの対価を支払う、手配する、または内容を定める主体・個人。未成年者の親権者を含む", "refs": ["Part 2", "1.1", "2.3", "2.5", "3.2", "3.6"], "priority": true },
+    { "term": "Support Personnel", "ja": "サポート要員", "definitionJa": "ICFプロフェッショナルのために働き、クライアントやコーチの情報にアクセスできる人々(アシスタント、マーケティング、経理等)", "refs": ["2.6"], "priority": false },
+    { "term": "Systemic Equality", "ja": "システム的平等", "definitionJa": "コミュニティ、組織、職業団体、国家、社会の規範・言語・信念・方針・構造・法律・慣行・文化に制度化された、ジェンダー平等・人種平等その他の平等", "refs": ["Part 2", "3.5"], "priority": false },
+    { "term": "Systemic Oppression", "ja": "システム的抑圧", "definitionJa": "社会の規範・信念・構造等に埋め込まれたシステム的な人種差別・性差別等。周縁化された人々への有害な扱いを永続させ、特権的な人々に利益を与えるもの", "refs": ["Part 2", "Part 3"], "priority": false }
+  ],
+  "otherTerms": [
+    { "term": "Coaching Platform", "ja": "コーチングプラットフォーム", "definitionJa": "デジタル技術を用いて、コーチとクライアントの統合的でシームレスなコーチング体験を大規模に可能にするもの", "priority": false },
+    { "term": "Coaching Platform Provider", "ja": "プラットフォーム提供者", "definitionJa": "自社開発または開発委託したプラットフォームを自社ブランドとして提供する組織", "priority": false },
+    { "term": "Coaching Provider", "ja": "コーチング提供者", "definitionJa": "営利・非営利を問わずプロフェッショナルコーチングサービスを提供する組織(株式会社、LLC、非営利団体、パートナーシップ等)", "priority": false },
+    { "term": "Coaching Supervision", "ja": "コーチングスーパービジョン", "definitionJa": "コーチが個人的・専門的・倫理的な能力と成熟を発達させる、協働・指導・支援の動的で内省的なプロセス", "priority": true },
+    { "term": "DEIB", "ja": "DEIB", "definitionJa": "Diversity(多様性)、Equity(公平)、Inclusion(包摂)、Belonging(帰属)の総称", "priority": false },
+    { "term": "Diversity", "ja": "多様性", "definitionJa": "人種、肌の色、カースト、民族、性自認、性的指向、地位、社会経済的状況、年齢、宗教的実践、出身国、能力等に加え、性格特性、外見、コミュニケーションスタイルなどの人間の違い", "priority": false },
+    { "term": "Equity", "ja": "公平", "definitionJa": "すべての人が潜在能力を発揮できるよう、リソースと機会へのアクセスを提供し、規範・行動・方針・基盤・文化を確立する行動", "priority": false },
+    { "term": "Inclusion", "ja": "包摂", "definitionJa": "周縁化された人々と特権的な人々の双方を含め完全に支援する行動。組織の意思決定への参加まで統合すること", "priority": false },
+    { "term": "Belonging", "ja": "帰属", "definitionJa": "自らの存在・貢献・価値が組織の継続的な行動によって真に評価されているという経験に基づく、持続的なつながりと関与の感覚", "priority": false },
+    { "term": "External Coach", "ja": "外部コーチ", "definitionJa": "組織の従業員ではなく、外部から雇われて組織の従業員をコーチングするコーチ", "priority": true },
+    { "term": "Group Coaching", "ja": "グループコーチング", "definitionJa": "類似の目標や関心を持つ個人のグループをコーチングし、コーチと他のメンバーが個々の能力と可能性について支援と刺激を提供すること", "priority": false },
+    { "term": "ICF Assessor", "ja": "ICFアセッサー", "definitionJa": "ICFアセッサー訓練を修了した資格保有コーチ。ACC/PCC/MCC候補者の録音セッションを審査・評価する", "priority": false },
+    { "term": "ICF Certified", "ja": "ICF認定", "definitionJa": "ICF資格保有を意味し、ACC/PCC/MCC等のICF資格を持つ者にのみ適用される表現", "priority": false },
+    { "term": "Internal Coach", "ja": "内部コーチ", "definitionJa": "組織に雇用され、その組織の従業員を(専任または兼任で)コーチングする個人", "priority": true },
+    { "term": "Team Coaching", "ja": "チームコーチング", "definitionJa": "チームとそのダイナミクス・関係性との共創的で内省的なプロセスにおいてパートナーシップを組み、共通の目的と目標の達成に向けてチームの能力と可能性を最大化するよう鼓舞すること", "priority": false }
+  ],
+  "heuristics": {
+    "best": [
+      "パートナーシップ: 許可を取る、共に決める",
+      "クライアントの価値観・感情・Whoへの好奇心と開かれた質問",
+      "変化した合意の再訪(3.12)",
+      "透明性: AI利用・役割・報酬の開示(2.5, 3.7, 3.8)",
+      "沈黙・余白の許容、クライアントの学習の統合支援",
+      "話し合ったうえでの適切なリファー(4.3, CC1.07)"
+    ],
+    "worst": [
+      "指示・助言・解決策の押し付け",
+      "コーチの解釈・判断の押し付け、元の合意への固執",
+      "感情の無視・話題転換",
+      "セラピー領域への無断の踏み込み、境界侵犯(3.4, CC1.06)",
+      "守秘義務違反(スポンサーへの無断報告等)、開示義務違反",
+      "未開示の多重役割・利益相反(3.7, 3.1-3.3)",
+      "隠して続行(コーチ自身の限界、価値の低下)(4.2, 4.3)"
+    ],
+    "tiebreakers": [
+      "DO GOOD原則(5.3): 悪を避けるだけでなく善を行う選択肢を優先",
+      "規定に書かれている以上のことをする(Part 3)"
+    ]
+  }
+}
