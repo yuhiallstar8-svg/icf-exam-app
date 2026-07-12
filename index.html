@@ -223,19 +223,161 @@
   .queue-num{color:var(--muted); min-width:26px;}
 
   footer.app-footer{max-width:880px; margin:0 auto; padding:20px 12px 40px; font-size:11.5px; color:var(--muted); text-align:center;}
+
+  /* ===== P1: Drill / SRS / Dashboard ===== */
+  :root{--good:#2e7d5b; --good-bg:#e9f5ef;}
+  @media (prefers-color-scheme:dark){ :root{--good:#5fb98e; --good-bg:#173026;} }
+  :root[data-theme="light"]{--good:#2e7d5b; --good-bg:#e9f5ef;}
+  :root[data-theme="dark"]{--good:#5fb98e; --good-bg:#173026;}
+
+  .tabbar button{font-size:13px; padding:10px 3px; letter-spacing:-.01em;}
+
+  .big-btn{
+    display:block; width:100%; padding:16px; border-radius:12px; border:none;
+    background:var(--accent); color:var(--accent-contrast); font-size:17px; font-weight:700;
+    cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.12);
+  }
+  .big-btn.secondary{background:var(--chip-bg); color:var(--fg); box-shadow:none; border:1px solid var(--border);}
+  .big-btn + .big-btn{margin-top:10px;}
+  .big-btn-sub{font-weight:400; font-size:13px; opacity:.85;}
+
+  .cta{
+    background:var(--revised-bg); border:1px solid var(--revised); border-radius:12px;
+    padding:14px; margin-bottom:12px;
+  }
+  .cta-text{font-size:15px; font-weight:600; margin-bottom:10px;}
+  .cta-num{color:var(--revised); font-size:19px;}
+
+  .filter-panel{margin-top:14px; border:1px solid var(--border); border-radius:12px; background:var(--surface);}
+  .filter-panel summary{padding:12px 14px; cursor:pointer; font-size:14px; font-weight:600; list-style:none;}
+  .filter-panel summary::-webkit-details-marker{display:none;}
+  .filter-panel summary::before{content:"⚙ "; color:var(--accent);}
+  .filter-panel .toolbar{margin:0 10px 10px;}
+  .filter-panel select{max-width:60%; padding:6px 8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-size:13.5px;}
+
+  .drill-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:13px; color:var(--muted);}
+  .link-btn{background:none; border:none; color:var(--accent); font-size:14px; cursor:pointer; font-weight:600; padding:6px 4px;}
+  #session-acc{margin-left:8px;}
+
+  .q-phase{font-size:12.5px; font-weight:700; color:var(--accent); margin-bottom:8px; letter-spacing:.02em;}
+  .q-scenario{font-size:16px; line-height:1.75; font-weight:600; margin-bottom:16px;}
+  .opt-btn{
+    display:flex; width:100%; text-align:left; gap:10px; align-items:flex-start;
+    padding:15px 14px; margin-bottom:11px; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface); color:var(--fg); font-size:15.5px; line-height:1.55; cursor:pointer;
+  }
+  .opt-btn:active{background:var(--chip-bg);}
+  .opt-btn[disabled]{cursor:default;}
+  .opt-btn .opt-key{font-weight:800; color:var(--accent); min-width:20px;}
+  .opt-btn.picked{border-color:var(--accent); background:var(--chip-bg);}
+  .opt-btn.correct{border-color:var(--good); background:var(--good-bg);}
+  .opt-btn.correct .opt-key{color:var(--good);}
+  .opt-btn.wrong{border-color:var(--new); background:var(--new-bg);}
+  .opt-btn.wrong .opt-key{color:var(--new);}
+  .opt-btn.dim{opacity:.55;}
+
+  .fb{border-radius:12px; padding:14px; margin-top:4px;}
+  .fb.ok{background:var(--good-bg); border:1px solid var(--good);}
+  .fb.ng{background:var(--new-bg); border:1px solid var(--new);}
+  .fb h4{margin:0 0 6px; font-size:17px;}
+  .fb .rat{font-size:13.5px; line-height:1.75; margin:6px 0;}
+  .ref-chip{
+    display:inline-block; margin:4px 5px 0 0; padding:5px 11px; border-radius:999px;
+    background:var(--surface); border:1px solid var(--border); color:var(--accent);
+    font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  .ref-chip:active{background:var(--chip-bg);}
+
+  .stat-grid{display:flex; gap:10px; margin-bottom:12px;}
+  .stat-tile{flex:1; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 8px; text-align:center;}
+  .stat-tile .num{font-size:22px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;}
+  .stat-tile .lbl{font-size:11px; color:var(--muted); margin-top:3px;}
+
+  .heat-row{display:flex; align-items:center; gap:8px; margin-bottom:7px; font-size:13px;}
+  .heat-label{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .heat-bar{width:110px; min-width:90px; height:16px; border-radius:6px; background:var(--chip-bg); overflow:hidden;}
+  .heat-fill{height:100%; border-radius:6px 0 0 6px;}
+  .heat-pct{width:52px; text-align:right; font-variant-numeric:tabular-nums; color:var(--muted);}
+
+  #toast{
+    position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px);
+    background:var(--fg); color:var(--bg); padding:11px 18px; border-radius:999px; font-size:14px; font-weight:600;
+    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:100; max-width:90vw; text-align:center;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
 
 <header class="app-header">
-  <p class="app-title">ICF筆記試験対策(P0 v0.1)</p>
+  <p class="app-title">ICF筆記試験対策(P1 v0.2)</p>
   <div class="tabbar">
-    <button id="tab-btn-library" class="active" onclick="showTab('library')">📚 ライブラリ</button>
+    <button id="tab-btn-drill" class="active" onclick="showTab('drill')">🎯 ドリル</button>
+    <button id="tab-btn-dashboard" onclick="showTab('dashboard')">📊 記録</button>
+    <button id="tab-btn-library" onclick="showTab('library')">📚 ライブラリ</button>
     <button id="tab-btn-listen" onclick="showTab('listen')">🎧 聞き流し</button>
   </div>
 </header>
 
 <main>
+
+  <!-- ============ P1: DRILL (home) ============ -->
+  <section id="view-drill">
+    <div id="drill-home">
+      <div id="review-cta" class="cta hidden">
+        <div class="cta-text">今日の復習 <b class="cta-num">0</b> 問</div>
+        <button class="big-btn" onclick="startDrill('review')">復習を始める ▶</button>
+      </div>
+      <button class="big-btn" onclick="startDrill('endless')">エンドレス開始 ▶ <span class="big-btn-sub">(<span id="pool-count">0</span>問)</span></button>
+      <div id="home-stats-mini"></div>
+      <details class="filter-panel">
+        <summary>出題フィルタ</summary>
+        <div class="toolbar" style="margin-top:10px">
+          <div class="listen-setting"><span>範囲</span>
+            <select id="f-scope" onchange="setScope(this.value)">
+              <option value="all">すべて(全範囲ランダム)</option>
+              <option value="domA">ドメインA: 基盤</option>
+              <option value="domB">ドメインB: 関係性の共同構築</option>
+              <option value="domC">ドメインC: 効果的なコミュニケーション</option>
+              <option value="domD">ドメインD: 学びと成長の育成</option>
+              <option value="comp1">CC1: 倫理的実践を体現する</option>
+              <option value="comp2">CC2: コーチングマインドセットを体現する</option>
+              <option value="comp3">CC3: 合意を確立し維持する</option>
+              <option value="comp4">CC4: 信頼と安全を育む</option>
+              <option value="comp5">CC5: プレゼンスを維持する</option>
+              <option value="comp6">CC6: 積極的に傾聴する</option>
+              <option value="comp7">CC7: 気づきを引き起こす</option>
+              <option value="comp8">CC8: クライアントの成長を促進する</option>
+              <option value="ethics">倫理規定のみ</option>
+            </select>
+          </div>
+          <div class="listen-setting"><span>難易度</span>
+            <select id="f-diff" onchange="setDifficulty(this.value)">
+              <option value="all">すべて</option>
+              <option value="1">1(易)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5(難)</option>
+            </select>
+          </div>
+          <label class="checkbox" style="padding:8px 2px"><input type="checkbox" id="f-2025" onchange="setDiff2025(this.checked)"> 2025年新規・改訂のみ</label>
+        </div>
+      </details>
+    </div>
+
+    <div id="drill-session" class="hidden">
+      <div class="drill-topbar">
+        <span>このセッション: <b id="session-count">0</b> 問<span id="session-acc"></span></span>
+        <button class="link-btn" onclick="endDrill()">やめる ✕</button>
+      </div>
+      <div id="q-card"></div>
+      <div id="q-feedback" class="fb hidden"></div>
+    </div>
+  </section>
+
+  <!-- ============ P1: DASHBOARD ============ -->
+  <section id="view-dashboard" class="hidden"></section>
 
   <!-- ============ M4: LIBRARY ============ -->
   <section id="view-library">
@@ -330,6 +472,7 @@
   出典: ICF 2025 Core Competencies / 2025 Code of Ethics(日本語訳は非公式・学習用)。個人学習用ツールです。
 </footer>
 
+<script src="questions.js"></script>
 <script>
 const CC_DATA = {"meta":{"title":"2025 ICF Core Competencies Bilingual Data","source":"ICF official PDF (Released September 2025, rev. 09.08.25) + 2019-2025 Comparison Chart","dataVersion":"1.0","generated":"2026-07-11","language":["en","ja"],"notes":"ja translations are unofficial study translations. status: new = added in 2025, revised = wording changed in 2025, unchanged = identical to 2019. tier: 1 = highest study priority, 3 = coverage."},"domains":[{"id":"A","en":"Foundation","ja":"基盤"},{"id":"B","en":"Co-Creating the Relationship","ja":"関係性の共同構築"},{"id":"C","en":"Communicating Effectively","ja":"効果的なコミュニケーション"},{"id":"D","en":"Cultivating Learning and Growth","ja":"学びと成長の育成"}],"competencies":[{"id":1,"domain":"A","name":{"en":"Demonstrates Ethical Practice","ja":"倫理的実践を体現する"},"definition":{"en":"Understands and consistently applies coaching ethics and standards of coaching","ja":"コーチングの倫理と基準を理解し、一貫して適用する"},"definitionChanged":false,"examNote":"ICFコアバリューは Professionalism / Collaboration / Humanity / Equity。1.06/1.07(境界とリファー)はシナリオ問題の定番テーマ。","sub":[{"id":"1.01","status":"unchanged","tier":2,"en":"Demonstrates personal integrity and honesty in interactions with clients, sponsors and relevant stakeholders","ja":"クライアント、スポンサー、関係するステークホルダーとのやり取りにおいて、誠実さと正直さを示す"},{"id":"1.02","status":"unchanged","tier":2,"en":"Is sensitive to clients' identity, environment, experiences, values and beliefs","ja":"クライアントのアイデンティティ、環境、経験、価値観、信念に配慮する"},{"id":"1.03","status":"unchanged","tier":2,"en":"Uses language appropriate and respectful to clients, sponsors and relevant stakeholders","ja":"クライアント、スポンサー、関係するステークホルダーに対し、適切で敬意ある言葉を使う"},{"id":"1.04","status":"revised","tier":2,"change":"Core Values → ICF Core Values(ICFコアバリューであることを明示)","en":"Abides by the ICF Code of Ethics and upholds the ICF Core Values","ja":"ICF倫理規定を遵守し、ICFコアバリューを堅持する"},{"id":"1.05","status":"unchanged","tier":2,"en":"Maintains confidentiality with client information per stakeholder agreements and pertinent laws","ja":"ステークホルダーとの合意および関連法令に従い、クライアント情報の守秘を維持する"},{"id":"1.06","status":"unchanged","tier":2,"en":"Maintains the distinctions between coaching, consulting, psychotherapy and other support professions","ja":"コーチング、コンサルティング、心理療法、その他の支援専門職との区別を維持する"},{"id":"1.07","status":"unchanged","tier":2,"en":"Refers clients to other support professionals, as appropriate","ja":"必要に応じて、クライアントを他の支援専門家に紹介する"}]},{"id":2,"domain":"A","name":{"en":"Embodies a Coaching Mindset","ja":"コーチングマインドセットを体現する"},"definition":{"en":"Engages in ongoing personal and professional learning and development as a coach. Works with coaching supervisors or mentor coaches as needed. Develops and maintains a mindset that is open, curious, flexible and client-centered.","ja":"コーチとして、継続的に個人的・専門的な学習と成長に取り組む。必要に応じてコーチングスーパーバイザーやメンターコーチと協働する。開かれた、好奇心にあふれ、柔軟で、クライアント中心のマインドセットを開発し維持する。"},"definitionChanged":true,"definitionChange":"唯一の定義改訂。前半2文(継続学習/スーパービジョン・メンターコーチングとの協働)が追加された。","examNote":"2025年改訂で最も変化が大きいコンピテンシー(定義改訂+新規2+改訂4)。コーチ自身のあり方(学習継続、バイアス自覚、感情マネジメント、ウェルビーイング)が問われる。AIツール利用シナリオは2.02と倫理規定2.5の複合出題が予想される。","sub":[{"id":"2.01","status":"unchanged","tier":3,"en":"Acknowledges that clients are responsible for their own choices","ja":"クライアントは自らの選択に責任を持つ存在であることを認める"},{"id":"2.02","status":"revised","tier":1,"change":"「最新のコーチングのベストプラクティスとテクノロジーの活用への認識」を追加","en":"Engages in ongoing learning and development as a coach, including remaining aware of current coaching best practices and use of technology","ja":"コーチとして継続的な学習と成長に取り組む。これには、最新のコーチングのベストプラクティスとテクノロジーの活用への認識を保つことを含む"},{"id":"2.03","status":"unchanged","tier":3,"en":"Develops an ongoing reflective practice to enhance one's coaching","ja":"自身のコーチングを高めるため、継続的な内省的実践(リフレクティブ・プラクティス)を発展させる"},{"id":"2.04","status":"revised","tier":1,"change":"文脈・文化に「バイアス」を追加","en":"Remains aware of and open to the influence of biases, context and culture on self and others","ja":"バイアス、文脈、文化が自己と他者に与える影響に気づき、開かれた姿勢を保つ"},{"id":"2.05","status":"unchanged","tier":3,"en":"Uses awareness of self and one's intuition to benefit clients","ja":"自己への気づきと直感を、クライアントの利益のために活用する"},{"id":"2.06","status":"revised","tier":2,"change":"regulate(制御する)→ manage(マネジメントする)","en":"Develops and maintains the ability to manage one's emotions","ja":"自身の感情をマネジメントする能力を開発し、維持する"},{"id":"2.07","status":"revised","tier":1,"change":"「セッションに向けた精神的・感情的準備」→「準備段階・セッション中・セッション後を通じた感情・身体・精神のウェルビーイングの維持」に全面改訂","en":"Maintains emotional, physical, and mental well-being in preparation for, throughout, and following each session.","ja":"各セッションの準備段階、セッション中、セッション後を通じて、感情面・身体面・精神面のウェルビーイングを維持する"},{"id":"2.08","status":"unchanged","tier":3,"en":"Seeks help from outside sources when necessary","ja":"必要なときには、外部の情報源に助けを求める"},{"id":"2.09","status":"new","tier":1,"en":"Nurtures openness and curiosity in oneself, the client, and the coaching process.","ja":"自分自身、クライアント、そしてコーチングのプロセスにおける開放性と好奇心を育む"},{"id":"2.10","status":"new","tier":1,"en":"Remains aware of the influence of one's thoughts and behaviors on the client and others","ja":"自身の思考や行動がクライアントや他者に与える影響への認識を保つ"}]},{"id":3,"domain":"B","name":{"en":"Establishes and Maintains Agreements","ja":"合意を確立し維持する"},"definition":{"en":"Partners with the client and relevant stakeholders to create clear agreements about the coaching relationship, process, plans and goals. Establishes agreements for the overall coaching engagement as well as those for each coaching session.","ja":"クライアントおよび関係するステークホルダーと共に、コーチングの関係性、プロセス、計画、目標について明確な合意を作る。コーチングエンゲージメント全体の合意と、各セッションの合意の両方を確立する。"},"definitionChanged":false,"examNote":"3.12(合意の再訪)は新試験最頻出候補。「クライアントの目標が途中で変わった」シナリオでは、元の合意への固執=WORST、変化を認めて合意を再設計=BESTの構図が定番。","sub":[{"id":"3.01","status":"revised","tier":1,"change":"「コーチングとは何かを説明」→「自身のコーチング哲学を説明し、明確に定義」","en":"Describes one's coaching philosophy and clearly defines what coaching is and is not for potential clients and stakeholders","ja":"自身のコーチング哲学を説明し、潜在的なクライアントやステークホルダーに対して、コーチングとは何か・何でないかを明確に定義する"},{"id":"3.02","status":"revised","tier":2,"change":"責任の合意に「コーチング目標に向けて取り組むコミットメント」を追加","en":"Reaches agreement about what is and is not appropriate in the relationship, what is and is not being offered, and the responsibilities of the client and relevant stakeholders, including commitment to working toward coaching goals","ja":"関係において適切なこと・そうでないこと、提供されるもの・されないもの、クライアントと関係するステークホルダーの責任(コーチング目標に向けて取り組むコミットメントを含む)について合意する"},{"id":"3.03","status":"unchanged","tier":2,"en":"Reaches agreement about the guidelines and specific parameters of the coaching relationship such as logistics, fees, scheduling, duration, termination, confidentiality and inclusion of others","ja":"ロジスティクス、料金、スケジュール、期間、終了、守秘義務、第三者の関与など、コーチング関係のガイドラインと具体的な条件について合意する"},{"id":"3.04","status":"unchanged","tier":2,"en":"Partners with the client and relevant stakeholders to establish an overall coaching plan and goals","ja":"クライアントおよび関係するステークホルダーと共に、コーチング全体の計画と目標を確立する"},{"id":"3.05","status":"unchanged","tier":2,"en":"Partners with the client to determine client-coach compatibility","ja":"クライアントとコーチの相性を、クライアントと共に見極める"},{"id":"3.06","status":"unchanged","tier":2,"en":"Partners with the client to identify or reconfirm what they want to accomplish in the session","ja":"セッションで達成したいことを、クライアントと共に特定または再確認する"},{"id":"3.07","status":"unchanged","tier":2,"en":"Partners with the client to define what the client believes they need to address or resolve to achieve what they want to accomplish in the session","ja":"セッションで達成したいことを実現するために、取り組むまたは解決する必要があるとクライアントが考えていることを、クライアントと共に定義する"},{"id":"3.08","status":"unchanged","tier":2,"en":"Partners with the client to define or reconfirm measures of success for what the client wants to accomplish in the coaching engagement or individual session","ja":"エンゲージメント全体または各セッションで達成したいことについて、成功の指標をクライアントと共に定義または再確認する"},{"id":"3.09","status":"unchanged","tier":2,"en":"Partners with the client to manage the time and focus of the session","ja":"セッションの時間と焦点を、クライアントと共に管理する"},{"id":"3.10","status":"unchanged","tier":2,"en":"Continues coaching in the direction of the client's desired outcome unless the client indicates otherwise","ja":"クライアントが別の意向を示さない限り、クライアントが望む成果の方向に向けてコーチングを続ける"},{"id":"3.11","status":"revised","tier":2,"change":"end(終了する)→ close(閉じる)、honors the experience → respects the client and the coaching experience(クライアントへの敬意を明示)","en":"Partners with the client to close the coaching relationship in a way that respects the client and the coaching experience","ja":"クライアントとコーチングの体験に敬意を払う形で、コーチング関係を閉じることにクライアントと共に取り組む"},{"id":"3.12","status":"new","tier":1,"en":"Revisits the coaching agreement when necessary to ensure the coaching approach is meeting the client's needs","ja":"コーチングのアプローチがクライアントのニーズを満たしていることを確実にするため、必要に応じてコーチング合意を見直す"}]},{"id":4,"domain":"B","name":{"en":"Cultivates Trust and Safety","ja":"信頼と安全を育む"},"definition":{"en":"Partners with the client to create a safe, supportive environment that allows the client to share freely. Maintains a relationship of mutual respect and trust.","ja":"クライアントが自由に共有できる、安全で支援的な環境をクライアントと共に作る。相互の敬意と信頼の関係を維持する。"},"definitionChanged":false,"examNote":"変更なし(2019年のまま)。ただし4.04/4.05は「共感を示しつつ探求する」BEST選択肢の根拠として頻出。感情の無視・話題転換はWORSTの典型。","sub":[{"id":"4.01","status":"unchanged","tier":3,"en":"Seeks to understand the client within their context which may include their identity, environment, experiences, values and beliefs","ja":"クライアントのアイデンティティ、環境、経験、価値観、信念を含みうる文脈の中で、クライアントを理解しようと努める"},{"id":"4.02","status":"unchanged","tier":3,"en":"Demonstrates respect for the client's identity, perceptions, style and language and adapts one's coaching to the client","ja":"クライアントのアイデンティティ、認識、スタイル、言語に敬意を示し、自身のコーチングをクライアントに合わせる"},{"id":"4.03","status":"unchanged","tier":3,"en":"Acknowledges and respects the client's unique talents, insights and work in the coaching process","ja":"コーチングのプロセスにおけるクライアント固有の才能、洞察、取り組みを認め、尊重する"},{"id":"4.04","status":"unchanged","tier":3,"en":"Shows support, empathy and concern for the client","ja":"クライアントへのサポート、共感、関心を示す"},{"id":"4.05","status":"unchanged","tier":3,"en":"Acknowledges and supports the client's expression of feelings, perceptions, concerns, beliefs and suggestions","ja":"クライアントが感情、認識、懸念、信念、提案を表現することを認め、支援する"},{"id":"4.06","status":"unchanged","tier":3,"en":"Demonstrates openness and transparency as a way to display vulnerability and build trust with the client","ja":"弱さを見せる手段として開放性と透明性を示し、クライアントとの信頼を築く"}]},{"id":5,"domain":"B","name":{"en":"Maintains Presence","ja":"プレゼンスを維持する"},"definition":{"en":"Is fully conscious and present with the client, employing a style that is open, flexible, grounded and confident","ja":"開かれ、柔軟で、地に足がつき、自信のあるスタイルで、完全に意識的にクライアントと共にある"},"definitionChanged":false,"examNote":"新規5.03は「クライアントだけでなく自分自身に何が起きているか」という双方向の気づき。番号ズレ(旧5.03〜5.06→新5.04〜5.07)に注意。","sub":[{"id":"5.01","status":"unchanged","tier":3,"en":"Remains focused, observant, empathetic and responsive to the client","ja":"クライアントに対して、集中し、観察し、共感し、応答し続ける"},{"id":"5.02","status":"unchanged","tier":3,"en":"Demonstrates curiosity during the coaching process","ja":"コーチングのプロセスを通じて好奇心を示す"},{"id":"5.03","status":"new","tier":1,"en":"Remains aware of what is emerging for self and client in the present moment","ja":"いまこの瞬間に、自分自身とクライアントに何が立ち現れているかへの認識を保つ"},{"id":"5.04","status":"unchanged","tier":3,"oldId":"5.03","en":"Manages one's emotions to stay present with the client","ja":"クライアントと共にあり続けるために、自身の感情をマネジメントする"},{"id":"5.05","status":"unchanged","tier":3,"oldId":"5.04","en":"Demonstrates confidence in working with strong client emotions during the coaching process","ja":"コーチングのプロセスにおいて、クライアントの強い感情に自信を持って関わる"},{"id":"5.06","status":"unchanged","tier":3,"oldId":"5.05","en":"Is comfortable working in a space of not knowing","ja":"「わからない」という空間で取り組むことに心地よさを持つ"},{"id":"5.07","status":"unchanged","tier":3,"oldId":"5.06","en":"Creates or allows space for silence, pause or reflection","ja":"沈黙、間、内省のためのスペースを作る、または許容する"}]},{"id":6,"domain":"C","name":{"en":"Listens Actively","ja":"積極的に傾聴する"},"definition":{"en":"Focuses on what the client is and is not saying to fully understand what is being communicated in the context of the client systems and to support client self-expression","ja":"クライアントのシステム(関係性・環境のネットワーク)という文脈の中で伝えられていることを完全に理解し、クライアントの自己表現を支援するために、クライアントが語っていること・語っていないことに焦点を当てる"},"definitionChanged":false,"examNote":"6.02/6.05の現在進行形化は「過去の発言の要約」でなく「いま進行中の対話への即応」を求める意図。6.03/6.04は「もっと深いものがある」場面で探求する選択肢(BEST)の根拠。","sub":[{"id":"6.01","status":"unchanged","tier":3,"en":"Considers the client's context, identity, environment, experiences, values and beliefs to enhance understanding of what the client is communicating","ja":"クライアントの文脈、アイデンティティ、環境、経験、価値観、信念を考慮し、クライアントが伝えていることへの理解を深める"},{"id":"6.02","status":"revised","tier":2,"change":"what the client communicated → what the client is communicating(現在進行形化)","en":"Reflects or summarizes what the client is communicating to ensure clarity and understanding","ja":"明確さと理解を確実にするために、クライアントがいま伝えていることを言い換え、または要約する"},{"id":"6.03","status":"unchanged","tier":3,"en":"Recognizes and inquires when there is more to what the client is communicating","ja":"クライアントが伝えていることの背後にさらに何かがあるとき、それを認識し、問いかける"},{"id":"6.04","status":"unchanged","tier":3,"en":"Notices, acknowledges and explores the client's emotions, energy shifts, non-verbal cues or other behaviors","ja":"クライアントの感情、エネルギーの変化、非言語的なサイン、その他の行動に気づき、認め、探求する"},{"id":"6.05","status":"revised","tier":2,"change":"what is being communicated → what the client is communicating(現在進行形化)","en":"Integrates the client's words, tone of voice and body language to determine the full meaning of what the client is communicating","ja":"クライアントの言葉、声のトーン、ボディランゲージを統合し、クライアントが伝えていることの完全な意味を捉える"},{"id":"6.06","status":"unchanged","tier":3,"en":"Notices trends in the client's behaviors and emotions across sessions to discern themes and patterns","ja":"セッションを越えたクライアントの行動と感情の傾向に気づき、テーマとパターンを識別する"}]},{"id":7,"domain":"C","name":{"en":"Evokes Awareness","ja":"気づきを引き起こす"},"definition":{"en":"Facilitates client insight and learning by using tools and techniques such as powerful questioning, silence, metaphor or analogy","ja":"パワフルな質問、沈黙、メタファー(隠喩)、アナロジー(類推)などのツールや技法を用いて、クライアントの洞察と学びを促進する"},"definitionChanged":false,"examNote":"7.03(価値観・信念への質問)はWhoを扱うPCCレベルコーチングの核心。7.11のknowledgeは共有可、ただしwithout attachment(執着なく)が条件 — 助言・指示との境界が問われる。","sub":[{"id":"7.01","status":"unchanged","tier":3,"en":"Considers client experience when deciding what might be most useful","ja":"何が最も役立つかを判断する際に、クライアントの経験を考慮する"},{"id":"7.02","status":"unchanged","tier":3,"en":"Challenges the client as a way to evoke awareness or insight","ja":"気づきや洞察を引き起こす手段として、クライアントにチャレンジ(挑戦的な問いかけ)をする"},{"id":"7.03","status":"unchanged","tier":2,"en":"Asks questions about the client, such as their way of thinking, values, needs, wants and beliefs","ja":"クライアントの思考様式、価値観、ニーズ、望み、信念など、クライアント自身についての質問をする"},{"id":"7.04","status":"unchanged","tier":3,"en":"Asks questions that help the client explore beyond current thinking","ja":"クライアントが現在の思考を越えて探求するのを助ける質問をする"},{"id":"7.05","status":"unchanged","tier":3,"en":"Invites the client to share more about their experience in the moment","ja":"いまこの瞬間の体験について、もっと話すようクライアントを招く"},{"id":"7.06","status":"unchanged","tier":3,"en":"Notices what is working to enhance client progress","ja":"クライアントの前進を高めるために、何がうまく機能しているかに気づく"},{"id":"7.07","status":"unchanged","tier":3,"en":"Adjusts the coaching approach in response to the client's needs","ja":"クライアントのニーズに応じて、コーチングのアプローチを調整する"},{"id":"7.08","status":"unchanged","tier":3,"en":"Helps the client identify factors that influence current and future patterns of behavior, thinking or emotion","ja":"現在および将来の行動・思考・感情のパターンに影響を与える要因を、クライアントが特定するのを助ける"},{"id":"7.09","status":"unchanged","tier":3,"en":"Invites the client to generate ideas about how they can move forward and what they are willing or able to do","ja":"どう前進できるか、何をする意志・能力があるかについて、クライアントがアイデアを生み出すよう招く"},{"id":"7.10","status":"unchanged","tier":3,"en":"Supports the client in reframing perspectives","ja":"クライアントが視点をリフレーミング(再構成)するのを支援する"},{"id":"7.11","status":"revised","tier":1,"change":"observations, insights, feelings → observations, knowledge, feelings / new learning → new insights(「知識」の共有が明文化)","en":"Shares observations, knowledge, and feelings, without attachment, that have the potential to create new insights for the client","ja":"クライアントに新たな洞察を生み出す可能性のある観察、知識、感情を、執着なく共有する"}]},{"id":8,"domain":"D","name":{"en":"Facilitates Client Growth","ja":"クライアントの成長を促進する"},"definition":{"en":"Partners with the client to transform learning and insight into action. Promotes client autonomy in the coaching process.","ja":"学びと洞察を行動へ変換することにクライアントと共に取り組む。コーチングのプロセスにおけるクライアントの自律性を促進する。"},"definitionChanged":false,"examNote":"8.07(新規)は3.12と対をなすエンゲージメント全体視点。8.08のcelebrate→acknowledgeは「コーチが祝う」より中立的な「承認」へ — クライアント主導の一貫テーマ。","sub":[{"id":"8.01","status":"unchanged","tier":3,"en":"Works with the client to integrate new awareness, insight or learning into their worldview and behaviors","ja":"新しい気づき、洞察、学びをクライアントの世界観と行動に統合するよう、クライアントと取り組む"},{"id":"8.02","status":"unchanged","tier":3,"en":"Partners with the client to design goals, actions and accountability measures that integrate and expand new learning","ja":"新しい学びを統合し拡張する目標、行動、アカウンタビリティの方法を、クライアントと共にデザインする"},{"id":"8.03","status":"unchanged","tier":3,"en":"Acknowledges and supports client autonomy in the design of goals, actions and methods of accountability","ja":"目標、行動、アカウンタビリティの方法のデザインにおける、クライアントの自律性を認め、支援する"},{"id":"8.04","status":"unchanged","tier":3,"en":"Supports the client in identifying potential results or learning from identified action steps","ja":"特定した行動ステップから得られうる成果や学びを、クライアントが特定するのを支援する"},{"id":"8.05","status":"unchanged","tier":3,"en":"Invites the client to consider how to move forward, including resources, support and potential barriers","ja":"リソース、サポート、起こりうる障害を含め、どのように前進するかを検討するようクライアントを招く"},{"id":"8.06","status":"unchanged","tier":3,"en":"Partners with the client to summarize learning and insight within or between sessions","ja":"セッション内またはセッション間の学びと洞察を要約することに、クライアントと共に取り組む"},{"id":"8.07","status":"new","tier":1,"en":"Partners with the client to integrate learning and sustain progress throughout the coaching engagement","ja":"コーチングエンゲージメント全体を通じて、学びを統合し前進を維持することに、クライアントと共に取り組む"},{"id":"8.08","status":"revised","tier":1,"oldId":"8.07","change":"Celebrates(祝う)→ Acknowledges(承認する)— より中立でクライアント主導の表現へ","en":"Acknowledges the client's progress and successes","ja":"クライアントの前進と成功を承認する"},{"id":"8.09","status":"unchanged","tier":3,"oldId":"8.08","en":"Partners with the client to close the session","ja":"セッションを閉じることに、クライアントと共に取り組む"}]}],"glossary":[{"term":"Accountability","ja":"アカウンタビリティ","definitionJa":"コーチングの過程で合意したコミットメントと行動をやり遂げる責任","priority":false},{"term":"Agreement","ja":"合意/契約","definitionJa":"ICFプロフェッショナルとクライアント/スポンサーの間で確立される正式な文書。コーチングの目標、セッションの期間・頻度、守秘方針、支払条件、キャンセル規定、双方の責任などを含む","priority":true},{"term":"Analogy","ja":"アナロジー(類推)","definitionJa":"2つの事柄の類似性を示す比較。概念やプロセス、状況の説明・明確化に用いる","priority":false},{"term":"Autonomy","ja":"自律性","definitionJa":"クライアントが自らの価値観と信念に基づき、独立して意思決定し行動する力","priority":true},{"term":"Beliefs","ja":"信念","definitionJa":"クライアントが自己・他者・世界をどう見るかを形づくる、個人的な確信・前提・解釈","priority":false},{"term":"Bias","ja":"バイアス","definitionJa":"内面化された信念、価値観、選好、文化的前提によって形成される認識・解釈・判断の偏り。特定の考え、対象、集団、個人への好悪の傾向を生みうる","priority":true},{"term":"Body Language","ja":"ボディランゲージ","definitionJa":"身振り、表情、姿勢による非言語コミュニケーション。クライアントの感情や態度への洞察を与える","priority":false},{"term":"Challenges","ja":"チャレンジ","definitionJa":"クライアントの習慣的なパターン、前提、ナラティブを揺さぶるために、コーチが提供する思考を喚起する介入","priority":true},{"term":"Client","ja":"クライアント","definitionJa":"コーチングを受ける個人・チーム・グループのメンバー。コーチングやメンタリング、スーパービジョンを受けるコーチや、訓練中のコーチも含む","priority":true},{"term":"Client Systems","ja":"クライアントシステム","definitionJa":"クライアントの人生と意思決定に影響を与える、関係性と環境のネットワーク","priority":false},{"term":"Coach Supervisor (Coaching Supervisor)","ja":"コーチングスーパーバイザー","definitionJa":"コーチ(またはコーチのグループ)と内省的な対話と協働のプロセスに取り組み、個人的・専門的・倫理的な発達と学習を支援する経験豊富なコーチ","priority":true},{"term":"Coaching Approach","ja":"コーチングアプローチ","definitionJa":"クライアントの成長と発達を促進するためにコーチが用いる、具体的な方法と技法","priority":false},{"term":"Coaching Engagement","ja":"コーチングエンゲージメント","definitionJa":"ICFプロフェッショナルとクライアント/スポンサーの間の構造化された関わり。初期アセスメント、目標設定、定期セッション、進捗の追跡、成果の評価を含むコーチングプロセス全体","priority":true},{"term":"Coaching Philosophy","ja":"コーチング哲学","definitionJa":"コーチの実践とクライアントとの関わりを導く、基盤となる理論・信念・原則","priority":true},{"term":"Coaching Relationship","ja":"コーチング関係","definitionJa":"各当事者の責任と期待を定める合意または契約のもとで、ICFプロフェッショナルとクライアント/スポンサーが確立する関係","priority":false},{"term":"Confidentiality","ja":"守秘義務","definitionJa":"コーチング関係の中や周辺で得られたあらゆる情報の保護。ただし法的理由・要件、危害のおそれ、クライアントの書面による開示同意がある場合を除く","priority":true},{"term":"Context","ja":"文脈","definitionJa":"人が自己・他者・世界を理解する仕方を形づくる、状況・経験・文化・アイデンティティ・環境・世界観の固有の組み合わせ","priority":true},{"term":"Culture","ja":"文化","definitionJa":"集団を集団として定義づけ、行動と意思決定に影響を与える、共有された価値観・信念・言語・コミュニケーション・規範・慣習","priority":false},{"term":"Empathy","ja":"共感","definitionJa":"他者の感情を理解し、分かち合う能力","priority":false},{"term":"Energy Shifts","ja":"エネルギーの変化","definitionJa":"クライアントの感情的・身体的エネルギーレベルの変化。コーチングへの取り組みや前進に影響しうる","priority":true},{"term":"Environment","ja":"環境","definitionJa":"クライアントの経験と意思決定に影響を与える、物理的・社会的な周囲の状況","priority":false},{"term":"Experiences","ja":"経験","definitionJa":"クライアントの認識・信念・行動を形づくる出来事や相互作用","priority":false},{"term":"Grounded","ja":"地に足がついた","definitionJa":"安定し中心が定まった状態。特にセッション中に冷静さと集中を保つコーチの能力を指す","priority":false},{"term":"Helping/Support Professions","ja":"支援専門職","definitionJa":"カウンセリング、セラピー、ソーシャルワークなど、個人に援助と支援を提供する分野。コーチングの実践と重なる場合がある","priority":false},{"term":"Identity","ja":"アイデンティティ","definitionJa":"クライアントの自己感覚。価値観、信念、文化的背景、役割、生きてきた経験、パーソナリティ、世界の中での自己の見方・定義の仕方を含む","priority":true},{"term":"Insights","ja":"洞察","definitionJa":"コーチングの過程で生まれ、個人的成長につながる新しい理解や気づき","priority":false},{"term":"Knowledge","ja":"知識","definitionJa":"学習、観察、実践、直接の経験を通じて得られる情報やスキル(7.11の改訂で登場した重要語)","priority":true},{"term":"Measure of Success","ja":"成功の指標","definitionJa":"コーチングプロセスの有効性と成果を評価するために用いる基準","priority":false},{"term":"Mentor Coach","ja":"メンターコーチ","definitionJa":"観察または録音されたコーチングセッションに基づきフィードバックを提供し、ICFコアコンピテンシーに沿って相手のコーチ独自のスタイルとスキルの発達を支援する、協働的学習プロセス(メンターコーチング)を提供する経験豊富なコーチ","priority":true},{"term":"Metaphor","ja":"メタファー(隠喩)","definitionJa":"ある事柄を別の事柄として描写し、暗黙の比較を作る修辞。クライアントが経験・感情・状況を、より馴染みのある鮮明な概念と関連づけて理解するのを助ける","priority":false},{"term":"Observations","ja":"観察","definitionJa":"クライアントの行動や相互作用のパターンに気づき、解釈する行為","priority":false},{"term":"Partners (with) / Partnering","ja":"パートナーとして関わる","definitionJa":"コーチとクライアントが、クライアント中心の共通の目標に向けて協働すること。コーチングプロセスにおけるクライアントの自律性を支持し、励まし、尊重する(BEST選択肢の最重要キーワード)","priority":true},{"term":"Perceptions","ja":"認識","definitionJa":"クライアントが経験と周囲の状況を解釈し理解する仕方","priority":false},{"term":"Powerful Questioning","ja":"パワフルな質問","definitionJa":"クライアントのより深い思考と内省を刺激する、思考喚起的な質問の活用","priority":false},{"term":"Presence","ja":"プレゼンス","definitionJa":"セッション中、クライアントに完全に注意を向け、関わり続けるコーチの能力","priority":true},{"term":"Progress","ja":"前進","definitionJa":"コーチングプロセスを通じたクライアントの目標と成長における進歩や改善","priority":false},{"term":"Reflective Practice","ja":"内省的実践","definitionJa":"コーチングのスキルと有効性を高めるために、自己を省察し、自身の経験から学ぶプロセス","priority":true},{"term":"Reframing Perspective","ja":"視点のリフレーミング","definitionJa":"クライアントが状況・信念・経験を新しい見方で捉え、新たな意味・洞察・可能性を発見できるよう支援すること","priority":true},{"term":"Manage One's Emotions","ja":"感情のマネジメント","definitionJa":"自身の感情的反応を、健全かつ意図的な方法で認識し、理解し、扱う能力(regulateからの変更語)","priority":true},{"term":"Session","ja":"セッション","definitionJa":"コーチとクライアントがコーチングの対話を行う時間","priority":false},{"term":"Sponsor","ja":"スポンサー","definitionJa":"提供されるコーチングサービスの対価を支払う、手配する、または内容を定める主体(その代表者を含む)または個人。未成年者の親権者を含む","priority":true},{"term":"Stakeholder","ja":"ステークホルダー","definitionJa":"通常は組織内で、クライアントのコーチングによる成長に利害・関心を持つ個人","priority":true},{"term":"Strong Client Emotion","ja":"クライアントの強い感情","definitionJa":"セッション中にクライアントが表出する激しい感情的反応や体験","priority":false},{"term":"Style","ja":"スタイル","definitionJa":"コーチがクライアントと関わり、セッションを進める独自のやり方","priority":false},{"term":"Success","ja":"成功","definitionJa":"コーチングプロセスを通じた目標の達成と肯定的な成果","priority":false},{"term":"Technology","ja":"テクノロジー","definitionJa":"コーチングプロセスを高めるためにコーチが用いるツール、プラットフォーム、システム。デジタルコーチングプラットフォーム、セルフコーチングアプリ、ビデオ会議ツール、目標追跡・コミュニケーション・進捗モニタリングを支援するAIシステムを含みうる(2025年新設の重要語)","priority":true},{"term":"Value or Values","ja":"価値観","definitionJa":"人の行動と意思決定を導く原則と基準","priority":false},{"term":"Well-Being","ja":"ウェルビーイング","definitionJa":"レジリエンス、ポジティブな感情、人生の課題への効果的な対処を含む、心身の健康と幸福の全体的な状態(2.07の改訂で登場)","priority":true},{"term":"Without Attachment","ja":"執着なく","definitionJa":"特定の結果に過度に投資することなくコーチングのプロセスに関わる実践。柔軟性と開放性を可能にする(7.11の条件語)","priority":true},{"term":"Worldview","ja":"世界観","definitionJa":"人が世界を見て解釈する全体的な視点。その人の信念・価値観・行動に影響を与える","priority":false}]};
 const ETHICS_DATA = {"meta":{"title":"2025 ICF Code of Ethics Bilingual Data","source":"ICF official PDF (Board approved October 2024, effective April 1 2025, Revised May 2026)","dataVersion":"1.0","generated":"2026-07-11","language":["en","ja"],"examVersionNote":"新試験(2026年〜)は更新版倫理規定を組み込むとICFが公式発表。ただしICFの一部ページには旧試験向けの「2020年版使用」記載が残存。受験資格通知の時点で準拠バージョンを必ず確認すること。"},"structure":[{"part":1,"en":"Purpose","ja":"目的"},{"part":2,"en":"ICF Core Values and Ethical Principles","ja":"ICFコアバリューと倫理原則"},{"part":3,"en":"Commitments for All Within the ICF Ecosystem","ja":"エコシステム内の全員のコミットメント(2025年新設)"},{"part":4,"en":"Ethical Standards for ICF Professionals","ja":"ICFプロフェッショナルの倫理基準(5セクション・24基準)"},{"part":5,"en":"The Pledge of Ethics","ja":"倫理の誓約"}],"changesFrom2020":["適用範囲をICFエコシステム全体に拡大(オプトアウト・修正・削除は不可)","4つのコアバリューと実践行動を規定本文に全文収載(旧版はリンクのみ)","Part 3「エコシステム内の全員のコミットメント」を新設","倫理基準を旧4セクション28基準からテーマ別5セクション24基準へ再編・再番号化","テクノロジー/AIに関する基準(2.5)を明文化","多重役割の開示責任(3.7)を明文化","付録(主要用語の定義+その他用語集)を新設"],"purposeSummary":{"ja":["ICFは6つのファミリー組織(FO)から成り、全体でICFエコシステムを構成する","本規定は、ICFプロフェッショナルとして行動しているか否かにかかわらず、エコシステム内の全員(プロフェッショナル、スタッフ、ボランティア、理事、コミュニティリーダー、委員会メンバー等)に適用される","規定の機能: ①行動基準の設定、②倫理的な内省・教育・意思決定の指針、③倫理行動審査(ECR)プロセスによる裁定、④認定プログラムの倫理教育の基盤","困難な決断を伴う場合でも「DO GOOD(善を行う)」原則を貫く","資格保有者全員に継続的な倫理教育が義務づけられる","誰もオプトアウトできず、規定のいかなる条項の削除・修正・変更も許されない"]},"coreValues":[{"id":"professionalism","en":"Professionalism","ja":"専門性","definition":{"en":"A commitment to a coaching mindset and professional quality that encompasses responsibility, respect, integrity, competence, and excellence.","ja":"責任、敬意、誠実さ、力量、卓越性を包含する、コーチングマインドセットと専門的な質へのコミットメント"},"behaviorsJa":["あらゆる職業上のやり取りで、職業行動を人間性の価値とコーチングマインドセットに一貫して整合させる","発言において真実かつ正確である","生涯にわたる専門的学習と自己成長にコミットする","クライアント、受講生、ICFプロフェッショナルの継続的な成長を支援する","自らのコミットメントを果たす","倫理的ジレンマに気づき、ICF倫理規定に従って対応する","コアコンピテンシーに示される知識基盤に貢献し、専門性とスキルを共有する","困難に直面してもレジリエントで自信を持つ","コーチングに関わるビジネスで敬意と透明性をもって行動する","職業上のやり取りで明確かつ正確な表明を行う","誠実さ、勇気、行動の一貫性、倫理的実践、最高水準にコミットする"]},{"id":"collaboration","en":"Collaboration","ja":"協働","definition":{"en":"A commitment to developing social connection and community building.","ja":"社会的つながりとコミュニティ構築を発展させることへのコミットメント"},"behaviorsJa":["共同の創造性と工夫を育み、プロフェッショナルコーチングの推進に向けてコミットし前進する","複数の社会的アイデンティティグループの内外を問わず、他者とパートナーシップを組む","集団的な取り組みで自らの参加のあり方に自覚的・意図的である","クライアントやスポンサーに関わる他のICFプロフェッショナルと協力する","関連する専門職・団体・他のコーチング組織の人々と連携し対話する"]},{"id":"humanity","en":"Humanity","ja":"人間性","definition":{"en":"A commitment to being humane, kind, compassionate, and respectful towards others.","ja":"他者に対して人間らしく、親切で、思いやりがあり、敬意をもって接することへのコミットメント"},"behaviorsJa":["人間として完璧である必要はないと受け入れ、不完全さの表現を開放性と自己受容の文化を広げる機会とする","常に学ぶべきことがあると知り、他の視点に開かれている","誠実さ、透明性、明確さを支える本物の関係を築く","自己認識を継続的に探求し高める","自らの過ちを認め、引き受ける意志を持つ","自らの行動に責任を持ち、そこから学ぶ","自らの成果について謙虚である","優越を示唆する行動やコミュニケーションを避ける","包摂性、尊厳、自己価値、人権にコミットする"]},{"id":"equity","en":"Equity","ja":"公平性","definition":{"en":"A commitment to using a coaching mindset to explore and understand the needs of others so I can practice equitable processes at all times that create equality for all.","ja":"コーチングマインドセットを用いて他者のニーズを探求・理解し、すべての人に平等をもたらす公平なプロセスを常に実践することへのコミットメント"},"behaviorsJa":["あらゆるアイデンティティグループとその貢献を認め、尊重する","すべての人を同じ尊厳と公正さをもって扱う","自他の意識的・無意識的バイアスのシステム的パターンに気づきをもたらす","社会的多様性、システム的平等、システム的抑圧がコーチング専門職にどう現れるかを探求する","コーチ-クライアント、トレーナー-受講生、メンター-コーチ、スーパーバイザー-コーチのすべての関係で平等とパートナーシップを維持する"]}],"commitmentsJa":["グローバルに考え、思考・行動・発言において勇気を持ち、自らの影響を自覚し、結果の責任を引き受けることで、誠実さとアカウンタビリティをもって注意深く職務を遂行する","継続的な個人的・専門的・倫理的成長を通じて卓越性にコミットする","文化的フィルターに気を配り、開かれた対話を通じて自らと異なる文化への敬意を示す","バイアス、力の力学、システム的抑圧が関係性に与える影響への認識を保ち、継続教育と対話を通じて積極的に対処する","継続的な自己省察と自己認識の向上を通じて倫理的な成長と成熟を育む。倫理的ジレンマが生じたら必要な支援を求める","他者の非倫理的な行為に気づいた場合、敬意をもって懸念を伝えようと試み、必要に応じて倫理的助言を求める","規定へのアクセスを提供することで、倫理的責任を知るべき人々に伝える","倫理的にふるまうとは、規定に書かれていること以上のことを意味すると受け入れる"],"sections":[{"id":1,"en":"Agreements for Client and/or Sponsor Engagement","ja":"クライアント/スポンサーとのエンゲージメントに関する合意"},{"id":2,"en":"Confidentiality and Legal Compliance","ja":"守秘義務と法令遵守"},{"id":3,"en":"Professional Conduct and Conflicts of Interest","ja":"職業上の行動と利益相反"},{"id":4,"en":"Commitment to Delivering Consistent Value","ja":"一貫した価値の提供へのコミットメント"},{"id":5,"en":"Professional Integrity and Accountability","ja":"職業的誠実さとアカウンタビリティ"}],"standards":[{"id":"1.1","section":1,"tier":2,"isNew":false,"en":"Communicate (before coaching begins) with coaching client(s), sponsor(s), and/or other involved parties that the coach is in a direct relationship with to explain the nature of coaching and to co-create a coaching agreement regarding roles, responsibilities, confidentiality, financial arrangements, and other aspects of the coaching engagement.","ja":"コーチング開始前に、クライアント、スポンサー、その他直接関係する当事者と対話し、コーチングの性質を説明し、役割、責任、守秘義務、金銭的取り決め、その他のエンゲージメントの側面に関するコーチング合意を共に作る"},{"id":"1.2","section":1,"tier":2,"isNew":false,"en":"Respect all parties' right to terminate the coaching relationship at any point for any reason during the coaching engagement, subject to the provisions of the agreement.","ja":"合意の条項に従い、コーチングエンゲージメント中のいかなる時点でも、いかなる理由でも、すべての当事者がコーチング関係を終了する権利を尊重する"},{"id":"2.1","section":2,"tier":2,"isNew":false,"en":"Maintain the strictest level of confidentiality with all parties involved, regardless of the role I am fulfilling.","ja":"自分がどの役割を担っているかにかかわらず、関係するすべての当事者との間で最も厳格なレベルの守秘を維持する"},{"id":"2.2","section":2,"tier":2,"isNew":false,"en":"Have a clear agreement about what information is exchanged and how it is exchanged among all parties involved during all coaching engagements.","ja":"すべてのエンゲージメントにおいて、どの情報が、どのように当事者間で交換されるかについて明確な合意を持つ"},{"id":"2.3","section":2,"tier":1,"isNew":false,"examNote":"守秘義務の例外4類型(違法行為/法律上の要求/裁判所命令・召喚状/自己または他者への差し迫った危険)は最頻出の暗記事項。","en":"Have a clear agreement with client(s), sponsor(s), and other involved parties about what confidential information may need to be disclosed to the appropriate authorities, e.g., illegal activity, required by law, valid court order or subpoena; or imminent/likely risk of danger to self or to others.","ja":"どのような守秘情報が当局等に開示されうるかについて、クライアント、スポンサー、その他の当事者と明確な合意を持つ。例: 違法行為、法律上の要求、有効な裁判所命令や召喚状、自己または他者への差し迫った/起こりうる危険"},{"id":"2.4","section":2,"tier":2,"isNew":false,"en":"Maintain, store, and dispose of any records, including electronic files and communications, in a manner that promotes confidentiality, security, and privacy, and complies with applicable laws and agreements.","ja":"電子ファイルや通信を含むあらゆる記録を、守秘・セキュリティ・プライバシーを守り、適用法令と合意に従う方法で管理・保存・廃棄する"},{"id":"2.5","section":2,"tier":1,"isNew":true,"examNote":"AI時代の新基準。文字起こしAIやコーチングプラットフォーム利用シナリオでは「クライアントとの合意(2.2)+技術を通じた義務の履行(2.5)」の組み合わせで判断。AI利用の開示はベストプラクティス。","en":"Fulfill my ethical and legal obligations to my coaching client(s), sponsor(s), colleagues, and to the public at large directly and through any technology systems I may utilize (i.e. technology-assisted coaching tools, databases, platforms, software, and artificial intelligence).","ja":"クライアント、スポンサー、同僚、社会全体に対する倫理的・法的義務を、直接に、また自分が利用するテクノロジーシステム(コーチング支援ツール、データベース、プラットフォーム、ソフトウェア、AI)を通じて果たす"},{"id":"2.6","section":2,"tier":3,"isNew":false,"en":"Am responsible for my support personnel's adherence to the relevant standards of the Code of Ethics.","ja":"自分のサポート要員(アシスタント等)が本規定の関連基準を守ることに責任を持つ"},{"id":"2.7","section":2,"tier":3,"isNew":false,"en":"Maintain the privacy of ICF professionals and use of their contact information (email addresses, telephone numbers, and so on) only as authorized by ICF or the ICF professional.","ja":"ICFプロフェッショナルのプライバシーを守り、連絡先情報はICFまたは本人が許可した場合にのみ使用する"},{"id":"2.8","section":2,"tier":3,"isNew":false,"en":"Comply with copyright laws and recognize and honor the contributions and intellectual property of others, only claiming ownership of my own material.","ja":"著作権法を遵守し、他者の貢献と知的財産を認めて尊重し、自分の著作物についてのみ所有権を主張する"},{"id":"3.1","section":3,"tier":2,"isNew":false,"en":"Am aware of and discuss with all involved parties the implications of having multiple agreements and relationships, and the potential for conflicts of interest.","ja":"複数の合意・関係を持つことの影響と、利益相反の可能性に自覚的であり、関係するすべての当事者と話し合う"},{"id":"3.2","section":3,"tier":2,"isNew":false,"en":"Manage conflicts of interest and potential conflicts of interest with coaching client(s) and sponsor(s) through self-reflection, coaching agreement(s), and ongoing dialogue. This includes addressing organizational roles, responsibilities, relationships, records, confidentiality, and other reporting requirements.","ja":"利益相反(潜在的なものを含む)を、自己省察、コーチング合意、継続的な対話を通じてマネジメントする。組織上の役割、責任、関係、記録、守秘、報告要件への対処を含む"},{"id":"3.3","section":3,"tier":2,"isNew":false,"en":"Resolve any conflict of interest or potential conflict of interest by working through the issue with relevant parties, seeking professional assistance, or suspending or ending the professional relationship.","ja":"利益相反を、関係者との協議、専門的支援の要請、または関係の停止・終了によって解決する"},{"id":"3.4","section":3,"tier":2,"isNew":false,"en":"Hold responsibility for being aware of and setting clear, appropriate, and culturally sensitive boundaries that govern professional interactions, physical or otherwise.","ja":"職業上の相互作用(物理的なものを含む)を律する、明確で適切かつ文化的配慮のある境界を設定する責任を持つ"},{"id":"3.5","section":3,"tier":2,"isNew":false,"en":"Maintain fairness by being aware of my biases and addressing them so that I do not discriminate toward others based on race, color, gender identity, sexual orientation, socio-economic status, age, spiritual practice, ability, and other groups, classes, and categories of human differences.","ja":"自らのバイアスに自覚的でありそれに対処することで公正さを保ち、人種、肌の色、性自認、性的指向、社会経済的地位、年齢、宗教的実践、能力その他の人間の違いに基づいて差別しない"},{"id":"3.6","section":3,"tier":1,"isNew":false,"examNote":"性的・恋愛的関係の全面禁止。明確なルールなので、違反選択肢は即WORST候補。関係の変化を察知したら対処または中止。","en":"Am mindful of the level of intimacy in the coaching relationship. I do not participate in any sexual or romantic relationship with client(s) or sponsor(s). If I detect a shift in the relationship, I take appropriate action to address the issue or cancel the coaching engagement.","ja":"コーチング関係の親密さのレベルに注意を払う。クライアントやスポンサーとの性的・恋愛的関係を一切持たない。関係の変化を察知した場合は、問題に対処するか、エンゲージメントを中止する適切な行動を取る"},{"id":"3.7","section":3,"tier":1,"isNew":true,"examNote":"2025年版の目玉。コーチが研修講師・HR・セラピスト等を兼ねるシナリオで、未開示のまま役割を混在させる選択肢=WORST。組織内コーチ(本部長兼コーチ等)に直結。","en":"Understand that ICF professionals often serve in multiple professional roles based on prior training and/or experience (i.e. mentor, therapist, HR specialist, assessor), and it is my responsibility to disclose to the client when I am acting in a capacity other than the role of an ICF professional.","ja":"ICFプロフェッショナルは事前の訓練や経験に基づき複数の職業的役割(メンター、セラピスト、HR専門家、アセッサー等)を担うことが多いと理解し、ICFプロフェッショナル以外の役割で行動するときは、それをクライアントに開示する責任が自分にある"},{"id":"3.8","section":3,"tier":1,"isNew":false,"examNote":"紹介料・利益の開示義務。隠す=WORST。","en":"Disclose to Client(s) the information of compensation and benefits that have been paid/received or will be paid/received for referrals.","ja":"紹介(リファーラル)に関して支払った/受け取った(または支払う/受け取る予定の)報酬や利益の情報をクライアントに開示する"},{"id":"4.1","section":4,"tier":2,"isNew":false,"en":"Am aware of and, in partnership with my client, actively manage any power or status differential between us that may be caused by cultural, relational, psychological, or contextual issues.","ja":"文化的、関係的、心理的、文脈的な要因から生じうるクライアントとの間の力や地位の差に自覚的であり、クライアントとのパートナーシップのもとで積極的にマネジメントする"},{"id":"4.2","section":4,"tier":2,"isNew":false,"examNote":"コーチ自身の限界(体調・私生活の危機等)。認識→支援を求める→必要なら停止・終了。隠して続行=WORST。","en":"Recognize my personal limitations or circumstances that may impair my coaching performance or professional commitments. I will seek support if necessary, including relevant professional guidance. This may require suspending or terminating my coaching relationship(s).","ja":"コーチングのパフォーマンスや職業上のコミットメントを損ないうる自らの限界や事情を認識する。必要なら専門的助言を含む支援を求める。コーチング関係の停止や終了が必要になる場合もある"},{"id":"4.3","section":4,"tier":1,"isNew":false,"examNote":"「コーチングが機能していない」「クライアントにセラピーが必要」シナリオの根拠。黙って続ける=WORST、一方的に打ち切る=WORST、話し合って適切にリファー=BEST。CC 1.06/1.07と重なる。","en":"Remain alert to indications that there might be a shift in the value received from the coaching relationship and discuss this with the client. If appropriate, explore changes in the coaching relationship and/or the potential for a different coach, professional, or resource.","ja":"コーチング関係から得られる価値に変化の兆しがないか注意を保ち、クライアントと話し合う。適切であれば、関係の変更や、別のコーチ・専門家・リソースの可能性を探る"},{"id":"5.1","section":5,"tier":1,"isNew":false,"examNote":"資格の誇大表示、力量の範囲外の活動が問われるシナリオの根拠。","en":"Accurately identify my coaching qualifications and work within the boundaries of my level of coaching competency, expertise, experience, training, certifications, and my ICF credential.","ja":"自らのコーチング資格を正確に示し、自分のコンピテンシー、専門性、経験、訓練、認定、ICF資格のレベルの範囲内で活動する"},{"id":"5.2","section":5,"tier":2,"isNew":false,"en":"Make verbal and written statements that are true and accurate about what I offer as an ICF professional, what is offered by ICF, the coaching profession, and the potential value of coaching.","ja":"自分がICFプロフェッショナルとして提供するもの、ICFが提供するもの、コーチング専門職、コーチングの潜在的価値について、真実で正確な口頭・書面の表明を行う"},{"id":"5.3","section":5,"tier":2,"isNew":false,"examNote":"「doing good vs avoiding bad」のフレーズ自体がMCQで問われうる。ECRによる制裁(追加教育、メンタリング、スーパービジョン、会員資格・資格の喪失)も知識ポイント。","en":"Adhere to the philosophy of 'doing good' versus 'avoiding bad,' recognizing the impact of my professional conduct on my clients, stakeholders, the coaching profession, and society. I understand that ICF may, at its discretion and according to the ECR process, hold me accountable for violations of the ICF Code of Ethics. I further agree that my accountability to ICF may include sanctions for any violation, such as mandatory additional coach education, mentoring, supervision, or loss of my ICF membership and/or ICF credentials.","ja":"「悪を避ける」ではなく「善を行う(doing good)」哲学に従い、自らの職業行動がクライアント、ステークホルダー、コーチング専門職、社会に与える影響を認識する。ICFがECRプロセスに従い規定違反の責任を問いうること、制裁(追加教育、メンタリング、スーパービジョン、会員資格・ICF資格の喪失など)がありうることに同意する"}],"pledge":{"en":"While fulfilling any role within the ICF ecosystem, I promise to uphold my ethical obligations by adhering to the ICF Code of Ethics in all my professional interactions. I commit to doing my best to represent the integrity and professional reputation of coaching and the ICF.","ja":"ICFエコシステム内のいかなる役割を果たすときも、私はすべての職業上のやり取りにおいてICF倫理規定を遵守し、倫理的義務を守ることを約束します。コーチングとICFの誠実さと職業的評判を体現するために最善を尽くすことを誓います。"},"keyDefinitions":[{"term":"Artificial Intelligence","ja":"人工知能(AI)","definitionJa":"コンピュータ等のデジタル機器が人間の知能と問題解決能力を模倣することを可能にする、あらゆるアルゴリズムまたは機械ベースの技術","refs":["2.5"],"priority":true},{"term":"Client","ja":"クライアント","definitionJa":"コーチングを受ける個人・チーム・グループのメンバー、コーチング/メンタリング/スーパービジョンを受けるコーチ、訓練中のコーチ","refs":["1.1","2.3","2.5","3.2","3.6","3.7","3.8","4.1","4.3"],"priority":false},{"term":"Coaching","ja":"コーチング","definitionJa":"思考を刺激する創造的なプロセスを通じてクライアントとパートナーシップを組み、彼らの個人的・職業的な可能性を最大化するよう鼓舞すること(ICF公式定義)","refs":["Part 4"],"priority":true},{"term":"Coaching Agreement","ja":"コーチング合意","definitionJa":"ICFプロフェッショナルとクライアント/スポンサーの間で確立される正式な文書。目標、セッションの期間・頻度、守秘方針、支払条件、キャンセル規定、双方の責任などを含む","refs":["1.1","1.2","2.2","2.3","3.1","3.2"],"priority":false},{"term":"Coaching Engagement","ja":"コーチングエンゲージメント","definitionJa":"初期アセスメント、目標設定、定期セッション、進捗の追跡、成果の評価を含むコーチングプロセス全体の構造化された関わり","refs":["1.1","2.2","3.6"],"priority":false},{"term":"Coaching Relationship","ja":"コーチング関係","definitionJa":"各当事者の責任と期待を定める合意のもとで確立される関係","refs":["1.2","3.1","3.2","3.3","3.6","4.2","4.3"],"priority":false},{"term":"Coach Supervisor","ja":"コーチングスーパーバイザー","definitionJa":"コーチ(またはグループ)と内省的対話と協働のプロセスに取り組み、個人的・専門的・倫理的な発達と学習を支援する経験豊富なコーチ","refs":["Part 1","Part 2"],"priority":false},{"term":"Code","ja":"規定","definitionJa":"本文書(目的、コアバリューと倫理原則、コミットメント、基準、主要定義、用語集、誓約を含む)","refs":[],"priority":false},{"term":"Confidentiality","ja":"守秘義務","definitionJa":"コーチング関係の中や周辺で得られたあらゆる情報の保護。ただし法的理由・要件、危害のおそれ、クライアントの書面による開示同意がある場合を除く","refs":["1.1","2.1","2.3","2.4","3.2"],"priority":true},{"term":"Conflict of Interest","ja":"利益相反","definitionJa":"複数の利害に関与し、一方の利害に応えることが他方と対立しうる状況。金銭的、個人的、内在的、職業的な相反や、認識上の相反を含む","refs":["3.1","3.2","3.3"],"priority":true},{"term":"Core Competencies","ja":"コアコンピテンシー","definitionJa":"プロフェッショナルコーチの具体的スキル","refs":["Part 1","Part 2"],"priority":false},{"term":"Equality","ja":"平等","definitionJa":"人種、民族、出身国、肌の色、性別、性的指向、性自認、年齢、宗教、移民の地位、心身の障害その他の違いにかかわらず、すべての人が包摂とリソース・機会へのアクセスを経験する状態","refs":["Part 2","3.5"],"priority":false},{"term":"ICF Accredited Coaching Education","ja":"ICF認定コーチング教育","definitionJa":"ICFの厳格な審査を経て、カリキュラムがICFのコーチング定義・コアコンピテンシー・倫理規定に整合すると示された教育機関のプログラム","refs":["Part 1","5.1"],"priority":false},{"term":"ICF Credential","ja":"ICF資格","definitionJa":"一定の基準と要件を満たしたことを示す職業認定。ACC、PCC、MCC","refs":["Part 1","5.1"],"priority":false},{"term":"ICF Ecosystem","ja":"ICFエコシステム","definitionJa":"6つのファミリー組織(FO)の総体。ICF Global Board of Directorsの傘下","refs":["Part 1"],"priority":true},{"term":"ICF Professional","ja":"ICFプロフェッショナル","definitionJa":"ICF会員および/またはICF資格保有者として自らを示す個人。コーチ、スーパーバイザー、メンターコーチ、トレーナー、訓練中のコーチ、理事、ボランティア、リーダー等の役割を含む","refs":["Part 1","Part 2","Part 4","2.7","5.2"],"priority":true},{"term":"ICF Staff","ja":"ICFスタッフ","definitionJa":"ICFまたはICFが契約する管理会社に雇用・契約され、管理・運営サービスを提供する者","refs":["Part 1"],"priority":false},{"term":"Intellectual Property","ja":"知的財産","definitionJa":"創作者・所有者の財産として法的に認められる知的創造物。無断使用・侵害から法で保護される","refs":["2.8"],"priority":false},{"term":"Legal","ja":"法令","definitionJa":"コーチが実践する国の法律の遵守","refs":["Part 4","2.2","2.5"],"priority":false},{"term":"Mentor Coach","ja":"メンターコーチ","definitionJa":"観察・録音されたセッションに基づくフィードバックを通じて、コアコンピテンシーに沿って相手のコーチのスタイルとスキルの発達を支援する経験豊富なコーチ","refs":["Part 1","Part 2","3.7"],"priority":false},{"term":"Sponsor","ja":"スポンサー","definitionJa":"提供されるコーチングサービスの対価を支払う、手配する、または内容を定める主体・個人。未成年者の親権者を含む","refs":["Part 2","1.1","2.3","2.5","3.2","3.6"],"priority":true},{"term":"Support Personnel","ja":"サポート要員","definitionJa":"ICFプロフェッショナルのために働き、クライアントやコーチの情報にアクセスできる人々(アシスタント、マーケティング、経理等)","refs":["2.6"],"priority":false},{"term":"Systemic Equality","ja":"システム的平等","definitionJa":"コミュニティ、組織、職業団体、国家、社会の規範・言語・信念・方針・構造・法律・慣行・文化に制度化された、ジェンダー平等・人種平等その他の平等","refs":["Part 2","3.5"],"priority":false},{"term":"Systemic Oppression","ja":"システム的抑圧","definitionJa":"社会の規範・信念・構造等に埋め込まれたシステム的な人種差別・性差別等。周縁化された人々への有害な扱いを永続させ、特権的な人々に利益を与えるもの","refs":["Part 2","Part 3"],"priority":false}],"otherTerms":[{"term":"Coaching Platform","ja":"コーチングプラットフォーム","definitionJa":"デジタル技術を用いて、コーチとクライアントの統合的でシームレスなコーチング体験を大規模に可能にするもの","priority":false},{"term":"Coaching Platform Provider","ja":"プラットフォーム提供者","definitionJa":"自社開発または開発委託したプラットフォームを自社ブランドとして提供する組織","priority":false},{"term":"Coaching Provider","ja":"コーチング提供者","definitionJa":"営利・非営利を問わずプロフェッショナルコーチングサービスを提供する組織(株式会社、LLC、非営利団体、パートナーシップ等)","priority":false},{"term":"Coaching Supervision","ja":"コーチングスーパービジョン","definitionJa":"コーチが個人的・専門的・倫理的な能力と成熟を発達させる、協働・指導・支援の動的で内省的なプロセス","priority":true},{"term":"DEIB","ja":"DEIB","definitionJa":"Diversity(多様性)、Equity(公平)、Inclusion(包摂)、Belonging(帰属)の総称","priority":false},{"term":"Diversity","ja":"多様性","definitionJa":"人種、肌の色、カースト、民族、性自認、性的指向、地位、社会経済的状況、年齢、宗教的実践、出身国、能力等に加え、性格特性、外見、コミュニケーションスタイルなどの人間の違い","priority":false},{"term":"Equity","ja":"公平","definitionJa":"すべての人が潜在能力を発揮できるよう、リソースと機会へのアクセスを提供し、規範・行動・方針・基盤・文化を確立する行動","priority":false},{"term":"Inclusion","ja":"包摂","definitionJa":"周縁化された人々と特権的な人々の双方を含め完全に支援する行動。組織の意思決定への参加まで統合すること","priority":false},{"term":"Belonging","ja":"帰属","definitionJa":"自らの存在・貢献・価値が組織の継続的な行動によって真に評価されているという経験に基づく、持続的なつながりと関与の感覚","priority":false},{"term":"External Coach","ja":"外部コーチ","definitionJa":"組織の従業員ではなく、外部から雇われて組織の従業員をコーチングするコーチ","priority":true},{"term":"Group Coaching","ja":"グループコーチング","definitionJa":"類似の目標や関心を持つ個人のグループをコーチングし、コーチと他のメンバーが個々の能力と可能性について支援と刺激を提供すること","priority":false},{"term":"ICF Assessor","ja":"ICFアセッサー","definitionJa":"ICFアセッサー訓練を修了した資格保有コーチ。ACC/PCC/MCC候補者の録音セッションを審査・評価する","priority":false},{"term":"ICF Certified","ja":"ICF認定","definitionJa":"ICF資格保有を意味し、ACC/PCC/MCC等のICF資格を持つ者にのみ適用される表現","priority":false},{"term":"Internal Coach","ja":"内部コーチ","definitionJa":"組織に雇用され、その組織の従業員を(専任または兼任で)コーチングする個人","priority":true},{"term":"Team Coaching","ja":"チームコーチング","definitionJa":"チームとそのダイナミクス・関係性との共創的で内省的なプロセスにおいてパートナーシップを組み、共通の目的と目標の達成に向けてチームの能力と可能性を最大化するよう鼓舞すること","priority":false}],"heuristics":{"best":["パートナーシップ: 許可を取る、共に決める","クライアントの価値観・感情・Whoへの好奇心と開かれた質問","変化した合意の再訪(3.12)","透明性: AI利用・役割・報酬の開示(2.5, 3.7, 3.8)","沈黙・余白の許容、クライアントの学習の統合支援","話し合ったうえでの適切なリファー(4.3, CC1.07)"],"worst":["指示・助言・解決策の押し付け","コーチの解釈・判断の押し付け、元の合意への固執","感情の無視・話題転換","セラピー領域への無断の踏み込み、境界侵犯(3.4, CC1.06)","守秘義務違反(スポンサーへの無断報告等)、開示義務違反","未開示の多重役割・利益相反(3.7, 3.1-3.3)","隠して続行(コーチ自身の限界、価値の低下)(4.2, 4.3)"],"tiebreakers":["DO GOOD原則(5.3): 悪を避けるだけでなく善を行う選択肢を優先","規定に書かれている以上のことをする(Part 3)"]}};
@@ -338,7 +481,7 @@ const ETHICS_DATA = {"meta":{"title":"2025 ICF Code of Ethics Bilingual Data","s
 const STORAGE_KEY = 'icfExamApp.v1';
 function defaultState(){
   return {
-    activeTab: 'library',
+    activeTab: 'drill',
     activeLibSubtab: 'cc',
     libLang: 'both',
     libDiffOnly: false,
@@ -350,7 +493,12 @@ function defaultState(){
       voiceURIja: null,
       voiceURIen: null,
       index: 0
-    }
+    },
+    drill: { scope: 'all', diff2025: false, difficulty: 'all' },
+    stats: { totalAnswered: 0, totalCorrect: 0, best: {seen:0, correct:0}, worst: {seen:0, correct:0}, byKey: {} },
+    perQ: {},
+    srs: {},
+    streak: { lastDay: null, count: 0 }
   };
 }
 let state = loadState();
@@ -359,7 +507,22 @@ function loadState(){
     const raw = localStorage.getItem(STORAGE_KEY);
     if(!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    return Object.assign(defaultState(), parsed, { tts: Object.assign(defaultState().tts, parsed.tts||{}) });
+    const d = defaultState();
+    const m = Object.assign(d, parsed);
+    m.tts = Object.assign(d.tts, parsed.tts||{});
+    m.drill = Object.assign({scope:'all', diff2025:false, difficulty:'all'}, parsed.drill||{});
+    const ps = parsed.stats || {};
+    m.stats = {
+      totalAnswered: ps.totalAnswered||0,
+      totalCorrect: ps.totalCorrect||0,
+      best: Object.assign({seen:0, correct:0}, ps.best||{}),
+      worst: Object.assign({seen:0, correct:0}, ps.worst||{}),
+      byKey: ps.byKey || {}
+    };
+    m.perQ = parsed.perQ || {};
+    m.srs = parsed.srs || {};
+    m.streak = Object.assign({lastDay:null, count:0}, parsed.streak||{});
+    return m;
   }catch(e){ return defaultState(); }
 }
 function saveState(){
@@ -397,10 +560,14 @@ function snippet(text, query, len){
 function showTab(tab){
   state.activeTab = tab;
   saveState();
-  document.getElementById('view-library').classList.toggle('hidden', tab!=='library');
-  document.getElementById('view-listen').classList.toggle('hidden', tab!=='listen');
-  document.getElementById('tab-btn-library').classList.toggle('active', tab==='library');
-  document.getElementById('tab-btn-listen').classList.toggle('active', tab==='listen');
+  ['drill','dashboard','library','listen'].forEach(t=>{
+    const v = document.getElementById('view-'+t);
+    if(v) v.classList.toggle('hidden', t!==tab);
+    const b = document.getElementById('tab-btn-'+t);
+    if(b) b.classList.toggle('active', t===tab);
+  });
+  if(tab==='dashboard') renderDashboard();
+  if(tab==='drill' && document.getElementById('drill-session').classList.contains('hidden')) renderDrillHome();
 }
 function showLibSubtab(sub){
   state.activeLibSubtab = sub;
@@ -943,6 +1110,316 @@ function listenFrom(source, id){
   speakCurrent();
 }
 
+/* ============ P1: Questions / Drill / SRS / Dashboard ============ */
+const QUESTIONS = (typeof window!=='undefined' && Array.isArray(window.ICF_QUESTIONS)) ? window.ICF_QUESTIONS : [];
+
+function dayNum(){ return Math.floor(Date.now()/86400000); }
+
+/* ----- SRS (SM-2) ----- */
+function srsUpdate(id, quality){
+  let s = state.srs[id] || {ef:2.5, interval:0, reps:0, due:dayNum()};
+  if(quality < 3){
+    s.reps = 0; s.interval = 1; s.due = dayNum(); // 間違いは今日の復習キューへ
+  }else{
+    if(s.reps===0) s.interval = 1;
+    else if(s.reps===1) s.interval = 6;
+    else s.interval = Math.round(s.interval * s.ef);
+    s.reps += 1;
+    s.due = dayNum() + s.interval;
+  }
+  s.ef = Math.max(1.3, s.ef + (0.1 - (5-quality)*(0.08 + (5-quality)*0.02)));
+  state.srs[id] = s;
+}
+function flagQuestion(id){
+  let s = state.srs[id] || {ef:2.5, interval:1, reps:0, due:dayNum()};
+  s.due = dayNum();
+  if(s.reps < 1) s.reps = 1;
+  if(s.interval < 1) s.interval = 1;
+  state.srs[id] = s;
+  saveState();
+}
+function dueQuestions(){
+  const t = dayNum();
+  return QUESTIONS.filter(q => state.srs[q.id] && state.srs[q.id].due <= t);
+}
+function dueCount(){ return dueQuestions().length; }
+
+/* ----- Stats / streak ----- */
+function keyOf(q){ return (q.domain==='ethics' || !q.competency) ? 'ethics' : ('comp'+q.competency); }
+function updateStreak(){
+  const t = dayNum();
+  if(state.streak.lastDay === t) return;
+  if(state.streak.lastDay === t-1) state.streak.count += 1;
+  else state.streak.count = 1;
+  state.streak.lastDay = t;
+}
+function recordResult(q, isCorrect, detail){
+  state.stats.totalAnswered++;
+  if(isCorrect) state.stats.totalCorrect++;
+  const k = keyOf(q);
+  const bk = state.stats.byKey[k] || {seen:0, correct:0};
+  bk.seen++; if(isCorrect) bk.correct++;
+  state.stats.byKey[k] = bk;
+  if(q.type==='sjt' && detail){
+    state.stats.best.seen++;  if(detail.bestOK)  state.stats.best.correct++;
+    state.stats.worst.seen++; if(detail.worstOK) state.stats.worst.correct++;
+  }
+  const pq = state.perQ[q.id] || {seen:0, correct:0, last:null};
+  pq.seen++; if(isCorrect) pq.correct++; pq.last = isCorrect ? 'ok' : 'ng';
+  state.perQ[q.id] = pq;
+  srsUpdate(q.id, isCorrect ? 4 : 2);
+  updateStreak();
+  saveState();
+}
+
+/* ----- Filtering & weighted pick ----- */
+function isDiff2025(q){ return (q.tags||[]).some(t => /2025|新規|改訂/.test(t)); }
+function filteredPool(){
+  const d = state.drill;
+  return QUESTIONS.filter(q=>{
+    if(d.scope==='ethics'){ if(q.domain!=='ethics') return false; }
+    else if(d.scope && d.scope.indexOf('dom')===0){ if(q.domain !== d.scope.slice(3)) return false; }
+    else if(d.scope && d.scope.indexOf('comp')===0){ if(String(q.competency) !== d.scope.slice(4)) return false; }
+    if(d.diff2025 && !isDiff2025(q)) return false;
+    if(d.difficulty!=='all' && String(q.difficulty) !== String(d.difficulty)) return false;
+    return true;
+  });
+}
+function qWeight(q){
+  const pq = state.perQ[q.id];
+  if(!pq || pq.seen===0) return 10;   // 未解答を最優先
+  if(pq.last==='ng') return 6;         // 直近不正解
+  if(pq.correct < pq.seen) return 3;   // 過去に間違えたことがある
+  return 1;                            // 全問正解 → 頻度を下げる
+}
+function pickWeighted(pool, avoidId){
+  let cand = pool.filter(q => q.id !== avoidId);
+  if(cand.length===0) cand = pool.slice();
+  const total = cand.reduce((a,q)=>a+qWeight(q), 0);
+  let r = Math.random()*total;
+  for(const q of cand){ r -= qWeight(q); if(r <= 0) return q; }
+  return cand[cand.length-1];
+}
+
+/* ----- Drill session ----- */
+let drillMode = 'endless';
+let drillPool = [];
+let currentQ = null;
+let sjtPhase = null;      // 'best' | 'worst'
+let sjtBestPick = null;
+let sessionCount = 0, sessionCorrect = 0, lastQId = null;
+
+function startDrill(mode){
+  if(QUESTIONS.length===0){ toast('問題データ(questions.js)が読み込まれていません'); return; }
+  drillMode = mode;
+  sessionCount = 0; sessionCorrect = 0; lastQId = null;
+  if(mode==='review'){
+    drillPool = dueQuestions();
+    if(drillPool.length===0){ toast('今日の復習はありません 🎉'); return; }
+  }else{
+    drillPool = filteredPool();
+    if(drillPool.length===0){ toast('該当する問題がありません。フィルタを変更してください'); return; }
+  }
+  document.getElementById('drill-home').classList.add('hidden');
+  document.getElementById('drill-session').classList.remove('hidden');
+  showTab('drill');
+  nextQuestion();
+}
+function updateSessionMeta(){
+  document.getElementById('session-count').textContent = sessionCount;
+  const accEl = document.getElementById('session-acc');
+  accEl.textContent = sessionCount>0 ? ('  (正答 '+sessionCorrect+'/'+sessionCount+')') : '';
+}
+function nextQuestion(){
+  if(drillMode==='review'){
+    const due = dueQuestions();
+    if(due.length===0){ toast('今日の復習が完了しました 🎉'); endDrill(); return; }
+    currentQ = pickWeighted(due, lastQId);
+  }else{
+    currentQ = pickWeighted(drillPool, lastQId);
+  }
+  lastQId = currentQ.id;
+  sjtPhase = currentQ.type==='sjt' ? 'best' : null;
+  sjtBestPick = null;
+  renderQuestion();
+}
+function optionButton(q, k, cls, onclick, extra){
+  const dis = onclick ? '' : 'disabled';
+  const oc = onclick ? ('onclick="'+onclick+'"') : '';
+  return '<button class="'+cls+'" '+dis+' '+oc+'><span class="opt-key">'+k+'</span><span>'+esc(q.options[k])+(extra||'')+'</span></button>';
+}
+function renderQuestion(){
+  const q = currentQ;
+  let phaseLabel;
+  if(q.type==='sjt') phaseLabel = (sjtPhase==='best') ? '最も適切な対応(BEST)を選択' : '最も不適切な対応(WORST)を選択';
+  else phaseLabel = '最も適切なものを選択';
+  const opts = ['A','B','C','D'].map(k=>{
+    if(q.type==='mcq') return optionButton(q, k, 'opt-btn', "answerMcq('"+k+"')");
+    if(sjtPhase==='best') return optionButton(q, k, 'opt-btn', "pickBest('"+k+"')");
+    // sjt worst phase
+    if(k===sjtBestPick) return optionButton(q, k, 'opt-btn picked', null, ' <span style="color:var(--accent);font-weight:700">← BEST選択済</span>');
+    return optionButton(q, k, 'opt-btn', "answerSjt('"+k+"')");
+  }).join('');
+  document.getElementById('q-card').innerHTML =
+    '<div class="q-phase">'+(q.type==='mcq'?'MCQ 知識問題':'SJT 状況判断')+' ・ '+phaseLabel+'</div>'+
+    '<div class="q-scenario">'+esc(q.scenario)+'</div>'+opts;
+  const fb = document.getElementById('q-feedback');
+  fb.classList.add('hidden'); fb.innerHTML='';
+  updateSessionMeta();
+}
+function pickBest(k){ sjtBestPick = k; sjtPhase = 'worst'; renderQuestion(); }
+
+function refsHtml(q){
+  return (q.refs||[]).map(r => '<span class="ref-chip" onclick="jumpToLibraryRef(\''+r+'\')">'+esc(r)+' ↗</span>').join('');
+}
+function feedbackButtons(){
+  return '<div style="display:flex; gap:10px; margin-top:14px">'+
+    '<button class="big-btn secondary" style="flex:1" onclick="flagAndToast()">🔁 もう一度出す</button>'+
+    '<button class="big-btn" style="flex:1.4" onclick="nextQuestion()">次へ ▶</button>'+
+    '</div>';
+}
+function answerMcq(k){
+  const q = currentQ, ok = (k===q.correct);
+  recordResult(q, ok, null);
+  sessionCount++; if(ok) sessionCorrect++;
+  const marks = {}; marks[q.correct] = 'correct'; if(!ok) marks[k] = 'wrong';
+  const opts = ['A','B','C','D'].map(x => optionButton(q, x, 'opt-btn '+(marks[x]||'dim'), null)).join('');
+  document.getElementById('q-card').innerHTML =
+    '<div class="q-phase">MCQ 知識問題</div><div class="q-scenario">'+esc(q.scenario)+'</div>'+opts;
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'fb ' + (ok?'ok':'ng');
+  fb.innerHTML =
+    '<h4>'+(ok?'正解 ✅':'不正解 ❌')+'</h4>'+
+    '<div class="rat"><b>正解: '+q.correct+'</b> — '+esc(q.rationale.correct||'')+'</div>'+
+    (q.rationale.others?('<div class="rat"><b>他の選択肢:</b> '+esc(q.rationale.others)+'</div>'):'')+
+    '<div style="margin-top:8px">根拠: '+refsHtml(q)+'</div>'+ feedbackButtons();
+  fb.classList.remove('hidden');
+  updateSessionMeta();
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function answerSjt(worstKey){
+  const q = currentQ;
+  const bestOK = (sjtBestPick===q.best), worstOK = (worstKey===q.worst), full = bestOK && worstOK;
+  recordResult(q, full, {bestOK, worstOK});
+  sessionCount++; if(full) sessionCorrect++;
+  const opts = ['A','B','C','D'].map(k=>{
+    let tags = '';
+    if(k===q.best)  tags += ' <b style="color:var(--good)">✅BEST正解</b>';
+    if(k===q.worst) tags += ' <b style="color:var(--new)">⛔WORST正解</b>';
+    if(k===sjtBestPick && sjtBestPick!==q.best) tags += ' <span style="color:var(--muted)">(あなたのBEST)</span>';
+    if(k===worstKey  && worstKey!==q.worst)     tags += ' <span style="color:var(--muted)">(あなたのWORST)</span>';
+    const cls = (k===q.best) ? 'opt-btn correct' : (k===q.worst ? 'opt-btn wrong' : 'opt-btn dim');
+    return optionButton(q, k, cls, null, tags);
+  }).join('');
+  document.getElementById('q-card').innerHTML =
+    '<div class="q-phase">SJT 状況判断</div><div class="q-scenario">'+esc(q.scenario)+'</div>'+opts;
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'fb ' + (full?'ok':'ng');
+  fb.innerHTML =
+    '<h4>'+(full?'正解 ✅':'惜しい ❌')+'</h4>'+
+    '<div class="rat">BEST: '+(bestOK?'✅ 正解':'❌ あなた='+(sjtBestPick||'-'))+' ／ WORST: '+(worstOK?'✅ 正解':'❌ あなた='+(worstKey||'-'))+'</div>'+
+    '<div class="rat"><b>BEST = '+q.best+':</b> '+esc(q.rationale.best||'')+'</div>'+
+    '<div class="rat"><b>WORST = '+q.worst+':</b> '+esc(q.rationale.worst||'')+'</div>'+
+    (q.rationale.others?('<div class="rat"><b>その他:</b> '+esc(q.rationale.others)+'</div>'):'')+
+    '<div style="margin-top:8px">根拠: '+refsHtml(q)+'</div>'+ feedbackButtons();
+  fb.classList.remove('hidden');
+  updateSessionMeta();
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function flagAndToast(){ if(currentQ){ flagQuestion(currentQ.id); toast('🔁 復習キューに追加しました'); } }
+function endDrill(){
+  document.getElementById('drill-session').classList.add('hidden');
+  document.getElementById('drill-home').classList.remove('hidden');
+  renderDrillHome();
+}
+
+/* ----- Library jump from refs ----- */
+function jumpToLibraryRef(ref){
+  let target = null;
+  if(ref.indexOf('CC-')===0) target = {subtab:'cc', anchor:'cc-sub-'+ref.slice(3)};
+  else if(ref.indexOf('Ethics-')===0) target = {subtab:'ethics', anchor:'ethics-standard-'+ref.slice(7)};
+  if(!target) return;
+  showTab('library');
+  showLibSubtab(target.subtab);
+  setTimeout(()=>{
+    const el = document.getElementById(target.anchor);
+    if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 1700); }
+  }, 80);
+}
+
+/* ----- Drill home ----- */
+function renderDrillHome(){
+  const cta = document.getElementById('review-cta');
+  const due = dueCount();
+  if(due > 0){ cta.classList.remove('hidden'); cta.querySelector('.cta-num').textContent = due; }
+  else cta.classList.add('hidden');
+  const s = state.stats;
+  const acc = s.totalAnswered ? Math.round(100*s.totalCorrect/s.totalAnswered) : 0;
+  document.getElementById('home-stats-mini').innerHTML =
+    '<div class="stat-grid" style="margin-top:12px">'+
+      '<div class="stat-tile"><div class="num">'+s.totalAnswered+'</div><div class="lbl">累計解答</div></div>'+
+      '<div class="stat-tile"><div class="num">'+acc+'%</div><div class="lbl">正答率</div></div>'+
+      '<div class="stat-tile"><div class="num">'+(state.streak.count||0)+'</div><div class="lbl">連続日数</div></div>'+
+    '</div>';
+  document.getElementById('pool-count').textContent = filteredPool().length;
+}
+function setScope(v){ state.drill.scope = v; saveState(); renderDrillHome(); }
+function setDifficulty(v){ state.drill.difficulty = v; saveState(); renderDrillHome(); }
+function setDiff2025(v){ state.drill.diff2025 = v; saveState(); renderDrillHome(); }
+function setFilterUIFromState(){
+  const sc = document.getElementById('f-scope'); if(sc) sc.value = state.drill.scope;
+  const df = document.getElementById('f-diff');  if(df) df.value = state.drill.difficulty;
+  const c  = document.getElementById('f-2025');  if(c)  c.checked = !!state.drill.diff2025;
+}
+
+/* ----- Dashboard ----- */
+function heatColor(pct){ return pct>=80 ? '#3f9e79' : (pct>=60 ? '#c9a227' : '#c0392b'); }
+function renderDashboard(){
+  const s = state.stats;
+  const acc = s.totalAnswered ? Math.round(100*s.totalCorrect/s.totalAnswered) : 0;
+  const bestAcc = s.best.seen ? Math.round(100*s.best.correct/s.best.seen) : 0;
+  const worstAcc = s.worst.seen ? Math.round(100*s.worst.correct/s.worst.seen) : 0;
+  const rows = [];
+  CC_DATA.competencies.forEach(c=>{
+    const bk = s.byKey['comp'+c.id] || {seen:0, correct:0};
+    rows.push({label: c.id+'. '+c.name.ja, seen: bk.seen, correct: bk.correct});
+  });
+  const eth = s.byKey['ethics'] || {seen:0, correct:0};
+  rows.push({label:'倫理規定', seen: eth.seen, correct: eth.correct});
+  const rowsHtml = rows.map(r=>{
+    const pct = r.seen ? Math.round(100*r.correct/r.seen) : null;
+    const w = pct===null ? 0 : pct;
+    const color = pct===null ? 'var(--chip-bg)' : heatColor(pct);
+    return '<div class="heat-row"><div class="heat-label">'+esc(r.label)+'</div>'+
+      '<div class="heat-bar"><div class="heat-fill" style="width:'+w+'%; background:'+color+'"></div></div>'+
+      '<div class="heat-pct">'+(pct===null?'未':pct+'% ('+r.correct+'/'+r.seen+')')+'</div></div>';
+  }).join('');
+  document.getElementById('view-dashboard').innerHTML =
+    '<div class="stat-grid">'+
+      '<div class="stat-tile"><div class="num">'+s.totalAnswered+'</div><div class="lbl">累計解答数</div></div>'+
+      '<div class="stat-tile"><div class="num">'+acc+'%</div><div class="lbl">総合正答率</div></div>'+
+      '<div class="stat-tile"><div class="num">'+(state.streak.count||0)+'</div><div class="lbl">連続学習日数</div></div>'+
+    '</div>'+
+    '<div class="stat-grid">'+
+      '<div class="stat-tile"><div class="num">'+(s.best.seen?bestAcc+'%':'—')+'</div><div class="lbl">BEST正答率</div></div>'+
+      '<div class="stat-tile"><div class="num">'+(s.worst.seen?worstAcc+'%':'—')+'</div><div class="lbl">WORST正答率</div></div>'+
+      '<div class="stat-tile"><div class="num">'+dueCount()+'</div><div class="lbl">要復習</div></div>'+
+    '</div>'+
+    '<div class="domain-title" style="margin-top:8px">コンピテンシー別 正答率(弱点ヒートマップ)</div>'+
+    rowsHtml +
+    (s.totalAnswered===0 ? '<p class="listen-empty" style="margin-top:10px">まだ解答がありません。ドリルタブから始めましょう。</p>' : '');
+}
+
+/* ----- Toast ----- */
+let toastTimer = null;
+function toast(msg){
+  let el = document.getElementById('toast');
+  if(!el){ el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.className = 'show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.className = ''; }, 1900);
+}
+
 /* ============ Init ============ */
 function initSegButtons(){
   document.querySelectorAll('#lang-seg button').forEach(b=>b.classList.toggle('active', b.dataset.val===state.libLang));
@@ -956,10 +1433,12 @@ function initSegButtons(){
 
 function init(){
   initSegButtons();
-  showTab(state.activeTab);
-  showLibSubtab(state.activeLibSubtab);
+  setFilterUIFromState();
   renderAllLibrary();
   refreshQueue(true);
+  renderDrillHome();
+  showTab(state.activeTab);
+  showLibSubtab(state.activeLibSubtab);
   loadVoices();
   if('speechSynthesis' in window){
     speechSynthesis.onvoiceschanged = loadVoices;
